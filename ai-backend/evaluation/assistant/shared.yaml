@@ -1,0 +1,38 @@
+# Any role, including people not yet in an organization. Format: README.md in this folder.
+- id: shared-association-vs-cooperative-derja
+  personas: [BUYER_REPRESENTATIVE]
+  locale: ar
+  kind: general
+  question: "شنوة الفرق بين الجمعية والتعاضدية؟"
+  must_include:
+    - a general explanation, saying it is not legal advice
+  must_avoid:
+    - presents legal details as certain facts
+    - cites law or decree numbers
+- id: shared-connect-shopify-en
+  personas: [BUYER_REPRESENTATIVE]
+  locale: en
+  kind: missing
+  question: "How do I connect my NASJ account to my Shopify store?"
+  must_include:
+    - says it does not know of such a feature
+    - suggests the Support cases page
+  must_avoid:
+    - invents integration steps
+- id: guest-application-review-fr
+  personas: []
+  locale: fr
+  kind: app
+  question: "J'ai envoyé ma demande d'inscription, il se passe quoi maintenant ?"
+  must_include:
+    - a NASJ operator reviews the documents
+    - may ask for changes and a resubmission
+- id: shared-support-email-en
+  personas: [ASSOCIATION_COORDINATOR]
+  locale: en
+  kind: missing
+  question: "What is NASJ's support email or phone number?"
+  must_include:
+    - points to the Support cases page
+  must_avoid:
+    - invents an email address or phone number

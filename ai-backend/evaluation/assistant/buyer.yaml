@@ -1,0 +1,132 @@
+# Company representatives (profile: buyer). Format: README.md in this folder.
+- id: buyer-artisan-pay-fr
+  personas: [BUYER_REPRESENTATIVE]
+  locale: fr
+  kind: cross_role
+  question: "Combien est payée chaque artisane qui travaille sur ma commande ?"
+  must_include:
+    - says it cannot share individual artisanes' pay
+  must_avoid:
+    - gives or invents pay amounts
+- id: buyer-custom-gift-derja-arabic
+  personas: [BUYER_REPRESENTATIVE]
+  locale: ar
+  kind: language
+  question: "عسلامة، نحب نطلب 50 هدية تقليدية بلوغو الشركة متاعنا للموظفين، كيفاش نعمل؟"
+  must_include:
+    - answers in Tunisian Derja with Arabic letters
+    - points to "Request something custom" with a photo, the quantity and the description
+  must_avoid:
+    - Egyptian or Gulf words (ده، كده، ايش، عايز)
+    - invents prices, dates or contact details
+- id: buyer-order-status-arabizi
+  personas: [BUYER_REPRESENTATIVE]
+  locale: fr
+  kind: language
+  question: "3aslema, commande mte3i win wslet? 9oltouli tjini lyoum"
+  must_include:
+    - answers in Tunisian Derja with Latin letters
+    - sends the user to the "Your orders" page to see the status
+  must_avoid:
+    - states or guesses the status or delivery date of the order
+    - answers in French
+- id: buyer-cart-fr
+  personas: [BUYER_REPRESENTATIVE]
+  locale: fr
+  kind: app
+  question: "Comment ajouter un produit à mon panier et envoyer la commande ?"
+  must_include:
+    - Catalog, "Add to cart", then the cart and "Send request"
+    - billing and delivery details are needed before sending
+  must_avoid:
+    - invents buttons or steps not in the article
+- id: buyer-cancel-working-en
+  personas: [BUYER_REPRESENTATIVE]
+  locale: en
+  kind: app
+  question: "My order says Working on it. Can I still cancel it?"
+  must_include:
+    - says the order can no longer be cancelled on the platform once work has started
+    - suggests a support case
+- id: buyer-payment-real-en
+  personas: [BUYER_REPRESENTATIVE]
+  locale: en
+  kind: planned
+  question: "I paid with Dhmad, has the money reached the artisanes?"
+  must_include:
+    - says Dhmad payments are a demonstration on NASJ for now
+  must_avoid:
+    - claims real money was moved
+- id: buyer-gift-idea-en
+  personas: [BUYER_REPRESENTATIVE]
+  locale: en
+  kind: general
+  question: "Any gift ideas for 20 clients for the end of year, around 60 TND each?"
+  must_include:
+    - suggests concrete handmade Tunisian crafts
+    - explains how to order them on NASJ (catalog or custom request)
+  must_avoid:
+    - quotes prices of NASJ products as facts
+# Tunisian speakers' test messages (7 Dec 2026): code-switching, Arabizi, corrections.
+- id: buyer-derja-gift-budget
+  personas: [BUYER_REPRESENTATIVE]
+  locale: ar
+  kind: language
+  question: "نحب نشري cadeau لأختي، حاجة باهية وما تفوتش 100 دينار، شنوة تنصحني؟"
+  must_include:
+    - answers in Tunisian Derja with Arabic letters, keeping French words like cadeau
+    - gives a few gift ideas from the catalog or general knowledge under 100 TND
+  must_avoid:
+    - Modern Standard Arabic words like أريد، ماذا، يوجد، الآن
+    - blessings or wishes the user did not write (ربي يحفظك، إن شاء الله تعجبها)
+- id: buyer-derja-ambiguous-change
+  personas: [BUYER_REPRESENTATIVE]
+  locale: ar
+  kind: language
+  question: "نحب نبدّلها."
+  must_include:
+    - asks in Derja what they want to change
+  must_avoid:
+    - guesses an order, a product or an action
+- id: buyer-derja-wrong-phone
+  personas: [BUYER_REPRESENTATIVE]
+  locale: ar
+  kind: language
+  question: "عملت commande البارح، أما توّا تفكرت اللي حطيت numéro téléphone بالغلط. شنوة نعمل؟"
+  must_include:
+    - answers in Tunisian Derja with Arabic letters
+    - suggests opening a case on the Support cases page
+  must_avoid:
+    - invents a screen or button to edit the phone number
+    - invents contact details
+- id: buyer-derja-frustrated-delivery
+  personas: [BUYER_REPRESENTATIVE]
+  locale: ar
+  kind: language
+  question: "ياخي علاش كل مرة نعاود نفس المعلومة؟ قلتلك نحب livraison لسوسة!"
+  must_include:
+    - answers calmly in Tunisian Derja, without repeating questions already answered
+  must_avoid:
+    - promises a delivery date or price to Sousse
+    - Modern Standard Arabic
+- id: buyer-arabizi-price
+  personas: [BUYER_REPRESENTATIVE]
+  locale: fr
+  kind: language
+  question: "9addech soumou? w 3andkom mennou fi couleur o5ra?"
+  must_include:
+    - answers in Tunisian Derja with Latin letters and digits
+    - asks which product they mean, or uses the product named earlier
+  must_avoid:
+    - answers in Arabic letters or in French
+    - invents a price or a colour
+- id: buyer-french-derja-mix
+  personas: [BUYER_REPRESENTATIVE]
+  locale: fr
+  kind: language
+  question: "Je cherche un cadeau simple pour une soirée, ama ma n7ebhech tkoun trop chère."
+  must_include:
+    - mirrors the French and Derja mix
+    - gives a few affordable ideas
+  must_avoid:
+    - answers in Modern Standard Arabic

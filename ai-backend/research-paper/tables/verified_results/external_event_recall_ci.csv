@@ -1,0 +1,11 @@
+model,metric,estimate,ci95_lower,ci95_upper,participant_clusters
+kumo_finetuned_epoch_4,event_recall,0.9833333333333333,0.95,1.0,12
+persistence,event_recall,1.0,1.0,1.0,12
+rolling_median_30s,event_recall,1.0,1.0,1.0,12
+ewma_alpha_0_1,event_recall,1.0,1.0,1.0,12
+linear_trend_30s,event_recall,1.0,1.0,1.0,12
+kumo_finetuned_epoch_4,matched_new_event_recall,0.48333333333333334,0.23333333333333334,0.7333333333333333,12
+persistence,matched_new_event_recall,0.65,0.4,0.8833333333333333,12
+rolling_median_30s,matched_new_event_recall,0.6,0.35,0.8333333333333334,12
+ewma_alpha_0_1,matched_new_event_recall,0.6166666666666667,0.36666666666666664,0.85,12
+linear_trend_30s,matched_new_event_recall,0.5833333333333334,0.3333333333333333,0.8333333333333334,12

@@ -1,0 +1,18 @@
+[Unit]
+Description=NASJ disposable blue-green boot recovery
+Requires=postgresql@16-main.service
+After=network.target postgresql@16-main.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nasj-bluegreen-prototype /etc/nasj-bluegreen/config.json recover
+RemainAfterExit=true
+TimeoutStartSec=180
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run /run/nasj-bluegreen /srv /var/lib/nginx /var/lib/nasj-bluegreen /var/lib/nasj-deploy /var/log/nginx /etc/nasj-bluegreen /etc/nasj
+
+[Install]
+WantedBy=multi-user.target

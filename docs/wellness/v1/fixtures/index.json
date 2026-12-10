@@ -1,0 +1,56 @@
+{
+  "contract_release": "1.1.0",
+  "fixtures": [
+    {
+      "path": "valid/device-events.json",
+      "kind": "map",
+      "schema": "device-event.schema.json",
+      "entry_key": "event_type",
+      "description": "One valid example for every registered device event type, including simulated and physical-provenance claims (the latter is a claim, not an accepted physical event)."
+    },
+    {
+      "path": "valid/accepted-events.json",
+      "kind": "array",
+      "schema": "accepted-event.schema.json",
+      "description": "Server-accepted envelopes: the nested device event is unchanged and server-owned fields are fully assigned."
+    },
+    {
+      "path": "valid/processing-results.json",
+      "kind": "array",
+      "schema": "processing-result.schema.json",
+      "description": "One result per outcome: accepted, duplicate_ignored, conflict_quarantined and rejected."
+    },
+    {
+      "path": "valid/device-status.json",
+      "kind": "object",
+      "schema": "device-status.schema.json",
+      "description": "Demonstration-mode status projection with physical ingestion disabled."
+    },
+    {
+      "path": "valid/settings.json",
+      "kind": "object",
+      "schema": "settings.schema.json",
+      "description": "Wearer reminder settings and consent with a device sync that stays disabled."
+    },
+    {
+      "path": "invalid/cases.json",
+      "kind": "invalid-cases",
+      "description": "Named invalid events and summaries. Each case declares the schema and whether the schema or a semantic rule rejects it."
+    },
+    {
+      "path": "aggregation/cases.json",
+      "kind": "aggregation-cases",
+      "description": "Canonical aggregation inputs with frozen daily/weekly expected outputs. Expected processor.name/version may differ per implementation; processor.algorithm_version is always asserted."
+    },
+    {
+      "path": "digests/events.json",
+      "kind": "digests",
+      "description": "Digest-relevant device events and their expected jcs-sha256 hex digests."
+    },
+    {
+      "path": "dedup/cases.json",
+      "kind": "dedup-cases",
+      "description": "Duplicate and conflicting event ids with the expected accepted/duplicate/quarantined split."
+    }
+  ]
+}

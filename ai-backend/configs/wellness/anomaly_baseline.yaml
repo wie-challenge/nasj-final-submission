@@ -1,0 +1,20 @@
+experiment_name: nasj/wellness/anomaly-detection
+tracking_uri: http://127.0.0.1:5000
+seed: 42
+sampling_frequency_hz: 1.0
+approved_features:
+  - motion_energy
+  - eda_us
+window_lengths_s: [30, 60, 120]
+ewma_alphas: [0.05, 0.1, 0.2]
+min_history_samples: 15
+flatline_window_s: 15
+flatline_eps: 1.0e-6
+aggregation_modes: [max, mean]
+candidate_thresholds: [2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
+max_background_flags_per_hour: 60.0
+event_merge_gap_s: 5
+event_match_tolerance_s: 10
+min_event_duration_s: 1
+artifact_output_dir: models/artifacts/wellness/anomaly/statistical
+artifact_version: v0.1.0

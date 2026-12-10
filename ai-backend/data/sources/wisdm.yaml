@@ -1,0 +1,38 @@
+dataset_name: wisdm
+original_source_id: uci_507_wisdm
+official_url: https://archive.ics.uci.edu/dataset/507/wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset
+download_url: https://archive.ics.uci.edu/static/public/507/wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset.zip
+dataset_release: "2019"
+license: CC BY 4.0
+attribution: "Gary M. Weiss, Kenichi Yoneda, and Thaier Hayajneh, 'Smartphone and Smartwatch-Based Biometrics Using Activities of Daily Living', IEEE Access, 2019."
+archive_filename: wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset.zip
+expected_archive_sha256: 6e0147f181d8f5275918db65eeb9dc842a0185d37cb6b2f30cbf74ee6e205469
+original_units:
+  acceleration: m/s^2
+  angular_velocity: rad/s
+  timestamp: ns
+  sampling_frequency: Hz
+normalized_units:
+  acceleration: g
+  angular_velocity: deg/s
+  timestamp: ms
+  sampling_frequency: Hz
+activity_key:
+  A: walking
+  B: jogging
+  C: stairs
+  D: sitting
+  E: standing
+  F: typing
+  G: teeth
+  H: soup
+  I: chips
+  J: pasta
+  K: drinking
+  L: sandwich
+  M: kicking
+  O: catch
+  P: dribbling
+  Q: writing
+  R: clapping
+  S: folding

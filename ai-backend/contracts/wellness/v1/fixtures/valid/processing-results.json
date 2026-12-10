@@ -1,0 +1,67 @@
+[
+  {
+    "result_schema_version": "1.1.0",
+    "result_id": "result-0001",
+    "event_id": "evt-0001",
+    "wearer_ref": "wearer-001",
+    "outcome": "accepted",
+    "reason_code": "none",
+    "canonical_digest_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "accepted_event_id": "accepted-0001",
+    "processor": {
+      "name": "ai-backend-python",
+      "version": "1.1.0"
+    },
+    "processed_at": "2026-10-19T08:00:01+01:00",
+    "diagnostics": {
+      "detail": "accepted after schema, identity and dedup checks"
+    }
+  },
+  {
+    "result_schema_version": "1.1.0",
+    "result_id": "result-0002",
+    "event_id": "evt-0001",
+    "wearer_ref": "wearer-001",
+    "outcome": "duplicate_ignored",
+    "reason_code": "duplicate_identical",
+    "canonical_digest_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "accepted_event_id": null,
+    "processor": {
+      "name": "ai-backend-python",
+      "version": "1.1.0"
+    },
+    "processed_at": "2026-10-19T08:00:02+01:00"
+  },
+  {
+    "result_schema_version": "1.1.0",
+    "result_id": "result-0003",
+    "event_id": "evt-0002",
+    "wearer_ref": "wearer-001",
+    "outcome": "conflict_quarantined",
+    "reason_code": "conflicting_payload",
+    "canonical_digest_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "accepted_event_id": null,
+    "processor": {
+      "name": "ai-backend-python",
+      "version": "1.1.0"
+    },
+    "processed_at": "2026-10-19T08:00:03+01:00"
+  },
+  {
+    "result_schema_version": "1.1.0",
+    "result_id": "result-0004",
+    "event_id": "evt-0003",
+    "wearer_ref": "wearer-001",
+    "outcome": "rejected",
+    "reason_code": "semantic_invalid",
+    "processor": {
+      "name": "ai-backend-python",
+      "version": "1.1.0"
+    },
+    "processed_at": "2026-10-19T08:00:04+01:00",
+    "diagnostics": {
+      "json_pointer": "/event_payload/reminder_id",
+      "detail": "reminder_id must reference an issued reminder"
+    }
+  }
+]

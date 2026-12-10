@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 718" width="900" height="718" role="img" aria-label="From pull request to production: the website pipeline">
+<title>From pull request to production: the website pipeline</title>
+<desc>A pull request runs every check but can never publish or deploy. A release is built only after a merge to main, and it reaches production only through two independent switches (a repository variable and a host marker) followed by provenance verification on the host. On the reviewed main workflow, a migration inspection (with reviewer approval when required) sits before the deploy job, and a smoke job checks public readiness after activation.</desc>
+<defs><marker id="m1F7A8C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F7A8C"/></marker></defs>
+<rect width="900" height="718" fill="#FFFFFF"/>
+<rect x="20" y="12" width="860" height="190" rx="10" fill="#FFFFFF" stroke="#5B6B7B" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="32" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="start" letter-spacing="0.8">EVERY PULL REQUEST</text>
+<rect x="40" y="44" width="250" height="112" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="51" y="76.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">1 Quality and security</text>
+<text x="51" y="99.08" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Quality checks, dependency audit,</text>
+<text x="51" y="117" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Semgrep SAST, Gitleaks secret scan,</text>
+<text x="51" y="134.92" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">workflow lint, infrastructure validation</text>
+<rect x="320" y="44" width="250" height="112" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="331" y="85.52" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">2 Build and test</text>
+<text x="331" y="108.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Build; integration tests on PostgreSQL</text>
+<text x="331" y="125.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">16 and 17; Playwright end-to-end tests</text>
+<rect x="600" y="44" width="260" height="112" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="611" y="85.52" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">3 Required gate</text>
+<text x="611" y="108.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">One aggregate job. Every required job</text>
+<text x="611" y="125.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">has to succeed.</text>
+<path d="M290 100 L320 100" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F7A8C)"/>
+<path d="M570 100 L600 100" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F7A8C)"/>
+<rect x="600" y="164" width="260" height="28" rx="6" fill="#FDECEA" stroke="#B42318" stroke-width="1.2"/>
+<text x="730" y="183" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#8E1B12" text-anchor="middle">Pull requests stop here: nothing is deployed</text>
+<rect x="20" y="218" width="860" height="232" rx="10" fill="#FFFFFF" stroke="#5B6B7B" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="238" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="start" letter-spacing="0.8">AFTER THE MERGE TO MAIN, STILL ON GITHUB</text>
+<rect x="660" y="258" width="200" height="172" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="671" y="311.6" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">4 Release job</text>
+<text x="671" y="334.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Builds production-release-1:</text>
+<text x="671" y="352.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">SHA-256 for the archive and</text>
+<text x="671" y="369.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">the bundle, release metadata,</text>
+<text x="671" y="387.88" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">GitHub attestation</text>
+<rect x="340" y="258" width="260" height="172" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="351" y="311.6" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">5 Migration inspection</text>
+<text x="351" y="334.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Inspects the candidate's migrations.</text>
+<text x="351" y="352.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">When a change needs it, a reviewer</text>
+<text x="351" y="369.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">approval tied to the exact release and a</text>
+<text x="351" y="387.88" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">fresh verified backup are required.</text>
+<rect x="40" y="258" width="240" height="172" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="51" y="302.64" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">6 Deploy job</text>
+<text x="51" y="325.16" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Runs only if the ref is main, the</text>
+<text x="51" y="343.08" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">prerequisite jobs passed,</text>
+<text x="51" y="361" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">PRODUCTION_DEPLOY_ENABLED is</text>
+<text x="51" y="378.92" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">set, and restricted SSH and host</text>
+<text x="51" y="396.84" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">verification succeed</text>
+<path d="M730 192 L730 258" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F7A8C)"/>
+<text x="742" y="240" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F7A8C" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">merge to main</text>
+<path d="M660 344 L600 344" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F7A8C)"/>
+<text x="630" y="336" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F7A8C" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">bundle</text>
+<path d="M340 344 L280 344" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F7A8C)"/>
+<text x="310" y="336" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F7A8C" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">cleared</text>
+<rect x="184.314" y="247.8" width="67.3724" height="20.4" rx="10.2" fill="#153D52" stroke="none" stroke-width="1.2"/>
+<text x="218" y="262.08" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">SWITCH 1</text>
+<rect x="20" y="466" width="860" height="222" rx="10" fill="#F1F5F8" stroke="#5B6B7B" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="866" y="486" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="end" letter-spacing="0.8">ON THE PRODUCTION HOST</text>
+<rect x="40" y="510" width="235" height="150" rx="7" fill="#FFFFFF" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="51" y="561.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">7 Host marker</text>
+<text x="51" y="584.08" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">/etc/nasj/enable-attested must</text>
+<text x="51" y="602" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">exist. It is root-owned and</text>
+<text x="51" y="619.92" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">independent of the workflow.</text>
+<rect x="333" y="510" width="265" height="150" rx="7" fill="#FFFFFF" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="344" y="552.6" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">8 Verify provenance</text>
+<text x="344" y="575.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Expected repository and signer workflow,</text>
+<text x="344" y="593.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">refs/heads/main, exact source digest,</text>
+<text x="344" y="610.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">prerequisite CI, still the current main, and</text>
+<text x="344" y="628.88" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">no earlier claim on this release</text>
+<rect x="656" y="510" width="204" height="150" rx="7" fill="#FFFFFF" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="667" y="552.6" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">9 Activate</text>
+<text x="667" y="575.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Blue-green switch with the</text>
+<text x="667" y="593.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">migration checks (section 6). A</text>
+<text x="667" y="610.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">smoke job then checks public</text>
+<text x="667" y="628.88" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">readiness and the homepage.</text>
+<path d="M190 430 L190 510" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F7A8C)"/>
+<text x="202" y="443" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F7A8C" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">restricted SSH</text>
+<path d="M275 585 L333 585" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F7A8C)"/>
+<text x="304" y="577" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F7A8C" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">allowed</text>
+<path d="M598 585 L656 585" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F7A8C)"/>
+<text x="627" y="577" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F7A8C" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">verified</text>
+<rect x="179.314" y="499.8" width="67.3724" height="20.4" rx="10.2" fill="#153D52" stroke="none" stroke-width="1.2"/>
+<text x="213" y="514.08" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">SWITCH 2</text>
+</svg>

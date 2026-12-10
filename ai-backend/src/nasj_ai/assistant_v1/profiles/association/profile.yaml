@@ -1,0 +1,7 @@
+# An association that works with artisanes and makes the orders.
+personas: [ASSOCIATION_COORDINATOR]
+version: 1
+knowledge: [association, shared]
+tools: [search_products, list_my_orders, get_order, list_my_notifications,
+  get_my_work, list_my_products, get_artisanes_summary, propose_order_step,
+  propose_open_page]

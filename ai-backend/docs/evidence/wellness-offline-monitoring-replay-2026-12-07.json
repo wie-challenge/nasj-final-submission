@@ -1,0 +1,54 @@
+{
+  "failures": [],
+  "live_monitoring_claim": false,
+  "mode": "offline_synthetic_aggregate_only",
+  "personal_data_used": false,
+  "scenarios": {
+    "compatibility_failure_and_fallback": {
+      "model_monitoring_active": true,
+      "severity": "critical",
+      "signals": [
+        "compatibility_failures",
+        "fallback_rate"
+      ]
+    },
+    "excessive_anomaly_alerts": {
+      "model_monitoring_active": true,
+      "severity": "critical",
+      "signals": [
+        "anomaly_alerts_per_hour"
+      ]
+    },
+    "inference_failure_and_latency": {
+      "model_monitoring_active": true,
+      "severity": "critical",
+      "signals": [
+        "inference_error_rate",
+        "inference_latency_p95_ms"
+      ]
+    },
+    "invalid_features": {
+      "model_monitoring_active": true,
+      "severity": "critical",
+      "signals": [
+        "inference_error_rate",
+        "invalid_sensor_rate"
+      ]
+    },
+    "resource_exhaustion": {
+      "model_monitoring_active": true,
+      "severity": "critical",
+      "signals": [
+        "inference_cpu_p95_ms",
+        "model_rss_mib"
+      ]
+    },
+    "stable": {
+      "model_monitoring_active": true,
+      "severity": "ok",
+      "signals": []
+    }
+  },
+  "schema_version": "nasj.monitoring-offline-replay/1",
+  "status": "PASS"
+}

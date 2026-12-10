@@ -1,0 +1,203 @@
+{
+  "status": "synthetic_engineering_only_not_qualification",
+  "dataset": "seeded_synthetic_imu_features_v1",
+  "reference_seed": 20261207,
+  "evaluation_seed": 20261208,
+  "split_policy": "independent_seeds_nonoverlapping_sessions_not_participant_disjoint",
+  "raw_signal_source": "seeded six-axis windows passed through the v1.0.0 IMU feature extractor",
+  "injections_applied_to": "derived feature-series after extraction; engineering labels only",
+  "reference_rows": 100,
+  "evaluation_rows": 400,
+  "cadence_ms": 2000,
+  "scenarios": [
+    "abrupt_change",
+    "sustained_change",
+    "repetitive_pattern",
+    "gradual_drift"
+  ],
+  "sensor_quality_fault_checks": {
+    "missing_interval": {
+      "affected_rows": 10,
+      "valid_rows_in_fault_interval": 0,
+      "nonfinite_values_in_fault_interval": 120,
+      "counted_as_behavioral_anomaly": false
+    },
+    "flatline": {
+      "affected_rows": 10,
+      "valid_rows_in_fault_interval": 10,
+      "nonfinite_values_in_fault_interval": 0,
+      "counted_as_behavioral_anomaly": false
+    },
+    "saturation": {
+      "affected_rows": 10,
+      "valid_rows_in_fault_interval": 0,
+      "nonfinite_values_in_fault_interval": 0,
+      "counted_as_behavioral_anomaly": false
+    },
+    "disconnection": {
+      "affected_rows": 10,
+      "valid_rows_in_fault_interval": 0,
+      "nonfinite_values_in_fault_interval": 120,
+      "counted_as_behavioral_anomaly": false
+    }
+  },
+  "sensor_faults_scored_as_behavioral_anomalies": false,
+  "activity_labels_used_as_anomaly_labels": false,
+  "threshold_policy": "99th percentile of each detector's scores on the same unmodified reference segment",
+  "comparisons": {
+    "rolling_zscore": {
+      "threshold": 3.357840773640182,
+      "point_metrics": {
+        "tp": 33,
+        "fp": 3,
+        "fn": 47,
+        "precision": 0.9166666666666666,
+        "recall": 0.4125,
+        "f1": 0.5689655172413793,
+        "score_availability": 0.95
+      },
+      "event_metrics": {
+        "injected_events": 4,
+        "detected_events": 4,
+        "missed_events": 0,
+        "event_recall": 1.0,
+        "predicted_events": 5,
+        "unmatched_detected_events": 0,
+        "mean_detection_delay_s": 1.0,
+        "median_detection_delay_s": 1.0,
+        "mean_fragments_per_detected_event": 1.25,
+        "unmatched_events_per_hour": 0.0
+      },
+      "reference_score_availability": 0.8,
+      "evaluation_score_availability": 0.95
+    },
+    "rolling_mad": {
+      "threshold": 3.288572131282754,
+      "point_metrics": {
+        "tp": 69,
+        "fp": 15,
+        "fn": 11,
+        "precision": 0.8214285714285714,
+        "recall": 0.8625,
+        "f1": 0.8414634146341463,
+        "score_availability": 0.95
+      },
+      "event_metrics": {
+        "injected_events": 4,
+        "detected_events": 4,
+        "missed_events": 0,
+        "event_recall": 1.0,
+        "predicted_events": 4,
+        "unmatched_detected_events": 0,
+        "mean_detection_delay_s": 1.0,
+        "median_detection_delay_s": 1.0,
+        "mean_fragments_per_detected_event": 1.0,
+        "unmatched_events_per_hour": 0.0
+      },
+      "reference_score_availability": 0.8,
+      "evaluation_score_availability": 0.95
+    },
+    "ewma": {
+      "threshold": 4.05877978583694,
+      "point_metrics": {
+        "tp": 5,
+        "fp": 5,
+        "fn": 75,
+        "precision": 0.5,
+        "recall": 0.0625,
+        "f1": 0.1111111111111111,
+        "score_availability": 0.95
+      },
+      "event_metrics": {
+        "injected_events": 4,
+        "detected_events": 1,
+        "missed_events": 3,
+        "event_recall": 0.25,
+        "predicted_events": 1,
+        "unmatched_detected_events": 0,
+        "mean_detection_delay_s": 2.0,
+        "median_detection_delay_s": 2.0,
+        "mean_fragments_per_detected_event": 1.0,
+        "unmatched_events_per_hour": 0.0
+      },
+      "reference_score_availability": 0.8,
+      "evaluation_score_availability": 0.95
+    },
+    "robust_multivariate_distance": {
+      "threshold": 3.455951379777101,
+      "point_metrics": {
+        "tp": 36,
+        "fp": 11,
+        "fn": 44,
+        "precision": 0.7659574468085106,
+        "recall": 0.45,
+        "f1": 0.5669291338582677,
+        "score_availability": 0.925
+      },
+      "event_metrics": {
+        "injected_events": 4,
+        "detected_events": 4,
+        "missed_events": 0,
+        "event_recall": 1.0,
+        "predicted_events": 6,
+        "unmatched_detected_events": 1,
+        "mean_detection_delay_s": 2.5,
+        "median_detection_delay_s": 1.0,
+        "mean_fragments_per_detected_event": 1.25,
+        "unmatched_events_per_hour": 4.511
+      },
+      "reference_score_availability": 0.7,
+      "evaluation_score_availability": 0.925
+    },
+    "kumo_retrospective_batch": {
+      "threshold": 0.8814394313000011,
+      "point_metrics": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 78,
+        "precision": 0.4,
+        "recall": 0.025,
+        "f1": 0.04705882352941177,
+        "score_availability": 1.0
+      },
+      "event_metrics": {
+        "injected_events": 4,
+        "detected_events": 0,
+        "missed_events": 4,
+        "event_recall": 0.0,
+        "predicted_events": 0,
+        "unmatched_detected_events": 0,
+        "mean_detection_delay_s": null,
+        "median_detection_delay_s": null,
+        "mean_fragments_per_detected_event": 0.0,
+        "unmatched_events_per_hour": 0.0
+      },
+      "reference_score_availability": 1.0,
+      "evaluation_score_availability": 1.0,
+      "reference_worker_elapsed_s": 7.12,
+      "evaluation_worker_elapsed_s": 26.626,
+      "peak_rss_bytes": 893464576,
+      "script_wall_s": 40.5011
+    }
+  },
+  "dataset_version": "0.1.0",
+  "reference_and_evaluation_participant_split": "not_applicable_synthetic_sessions_not_participant_disjoint",
+  "model": {
+    "name": "nvidia/Kumo-Anomaly",
+    "sdk_commit": "ad459475d1302fc8365e7117e39837a8ecb6a7e3",
+    "checkpoint_revision": "5724bc9d0459c1cc8b114a67288925298ed380c8",
+    "checkpoint_sha256": "e7c2c06ac290d5ad42c8528caaefea3e6e0cb3d77227d2eca79f81ee427811a5",
+    "target_dim": 40,
+    "torch_version": "2.7.1+cpu"
+  },
+  "feature_schema_version": "imu-motion-anomaly/1.0.0",
+  "feature_schema_sha256": "c581d15496a7da2d1be073163f8f19f48e5031d8526b0743ac152d95b53e7428",
+  "execution_modes": {
+    "kumo": "retrospective_batch",
+    "baselines": "causal_online"
+  },
+  "normalization_policy": "99th percentile of each detector's scores on the same unmodified reference segment",
+  "acceptance_criteria_sha256": "09f44f42cae802829684492eeff8ca33941bd7f054b8436672398e6f4eb914ae",
+  "independent_evaluation": false,
+  "qualification_status": "research_only_unapproved"
+}

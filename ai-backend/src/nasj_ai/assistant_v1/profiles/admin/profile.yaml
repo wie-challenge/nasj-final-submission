@@ -1,0 +1,7 @@
+# Platform administrator.
+personas: [PLATFORM_ADMIN]
+version: 1
+knowledge: [staff, finance, shared]
+tools: [search_products, list_my_orders, get_order, list_my_notifications,
+  get_my_work, list_payments_to_check, list_products_to_review,
+  list_organizations_to_review]

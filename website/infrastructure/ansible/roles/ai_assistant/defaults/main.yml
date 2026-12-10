@@ -1,0 +1,18 @@
+---
+ai_assistant_start: false
+ai_assistant_broker_port: 5672
+ai_assistant_broker_memory_high: 480MiB
+ai_assistant_broker_memory_max: 640M
+ai_assistant_worker_memory_max: 256M
+ai_assistant_broker_cpu_quota: "60%"
+ai_assistant_worker_cpu_quota: "40%"
+ai_assistant_disk_free_limit: 4GB
+ai_assistant_provider: fake
+# Used only when ai_assistant_provider is openai_compatible. The keys come from the Vault:
+# ai_assistant_api_key (required) and ai_assistant_elevenlabs_api_key (optional, voice).
+ai_assistant_api_base_url: https://integrate.api.nvidia.com/v1
+ai_assistant_model: nvidia/nemotron-3-ultra-550b-a55b
+ai_assistant_fallback_model: nvidia/nemotron-3.5-super-vl-120b-a12b
+# Loopback nginx entry that follows the active blue-green slot
+# (infrastructure/production/blue-green/nginx-internal-tools.conf). Empty: no tools.
+ai_assistant_tools_url: http://127.0.0.1:3001/internal/mcp

@@ -1,0 +1,20 @@
+experiment_name: nasj/wellness/anomaly-detection
+tracking_uri: http://127.0.0.1:5000
+seed: 42
+sensitivity_seeds: [7, 123]
+kumo_python_bin: research/kumo/.venv/bin/python
+kumo_worker_script: research/kumo/runner/kumo_worker.py
+checkpoint_dir: models/artifacts/wellness/anomaly/kumo/pretrained/upstream_5724bc9d0459
+checkpoint_filename: final_model.pth
+model_config_filename: curriculum_medium.yaml
+expected_checkpoint_sha256: e7c2c06ac290d5ad42c8528caaefea3e6e0cb3d77227d2eca79f81ee427811a5
+sdk_commit: ad459475d1302fc8365e7117e39837a8ecb6a7e3
+hf_revision: 5724bc9d0459c1cc8b114a67288925298ed380c8
+default_nsample: 5
+comparison_nsample: 10
+threshold_strategy: scs
+min_segment_length: 100
+max_background_flags_per_hour: 60.0
+dev_subset_rows_per_participant: 300
+artifact_output_dir: models/artifacts/wellness/anomaly/kumo
+artifact_version: v0.1.0

@@ -1,0 +1,45 @@
+{
+  "schema_version": "imu-motion-anomaly/1.0.0",
+  "status": "research_candidate_unqualified",
+  "source_channels": {
+    "order": ["accel_x_g", "accel_y_g", "accel_z_g", "gyro_x_dps", "gyro_y_dps", "gyro_z_dps"],
+    "units": ["g", "g", "g", "deg/s", "deg/s", "deg/s"],
+    "sampling_frequency_hz": 20
+  },
+  "window": {
+    "sample_count": 40,
+    "duration_seconds": 2,
+    "stride_seconds": 2,
+    "available_at": "timestamp of final sample in completed window",
+    "overlap": false
+  },
+  "missing_data": "Reject the whole window; do not impute, forward-fill, or zero-fill.",
+  "quality": {
+    "all_values_finite": true,
+    "timestamps_strictly_increasing": true,
+    "maximum_inter_sample_gap_factor": 1.5,
+    "acceleration_abs_limit_g": 16,
+    "gyroscope_abs_limit_deg_per_s": 2000,
+    "incorrect_sampling_rate_behavior": "reject"
+  },
+  "features": [
+    {"name": "accel_magnitude_mean_g", "unit": "g", "calculation": "mean(norm([ax,ay,az]))"},
+    {"name": "accel_magnitude_std_g", "unit": "g", "calculation": "population_std(norm([ax,ay,az]))"},
+    {"name": "accel_magnitude_rms_g", "unit": "g", "calculation": "sqrt(mean(norm([ax,ay,az])^2))"},
+    {"name": "accel_rms_deviation_g", "unit": "g", "calculation": "sqrt(mean((norm([ax,ay,az])-1)^2))"},
+    {"name": "gyro_magnitude_mean_dps", "unit": "deg/s", "calculation": "mean(norm([gx,gy,gz]))"},
+    {"name": "gyro_magnitude_std_dps", "unit": "deg/s", "calculation": "population_std(norm([gx,gy,gz]))"},
+    {"name": "gyro_magnitude_rms_dps", "unit": "deg/s", "calculation": "sqrt(mean(norm([gx,gy,gz])^2))"},
+    {"name": "accel_jerk_rms_g_per_s", "unit": "g/s", "calculation": "sqrt(mean(sum((diff(accel)*20)^2,axis=1)))"},
+    {"name": "gyro_jerk_rms_dps_per_s", "unit": "deg/s^2", "calculation": "sqrt(mean(sum((diff(gyro)*20)^2,axis=1)))"},
+    {"name": "signal_magnitude_area_g", "unit": "g", "calculation": "mean(sum(abs(accel),axis=1))"},
+    {"name": "active_sample_fraction", "unit": "fraction", "calculation": "mean(abs(norm(accel)-1)>=0.1)"},
+    {"name": "motion_energy_g2", "unit": "g^2", "calculation": "mean((norm(accel)-1)^2)"}
+  ],
+  "limitations": [
+    "Orientation and gravity compensation are not performed.",
+    "The active threshold is inherited from the current embedded motion proxy and is not behaviorally qualified.",
+    "The feature extraction is Python reference code; embedded parity for this schema has not been qualified.",
+    "A completed window is not an instantaneous sample-level observation."
+  ]
+}

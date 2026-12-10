@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nasj.example/contracts/wellness/v1.2.0-proposal/motion-feature-observation.schema.json",
+  "title": "Optional Motion Feature Observation (proposal)",
+  "description": "Proposal only. Disabled by default; not accepted by current contract consumers and does not authorize physical collection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "observation_id", "observation_interval", "feature_schema_version", "features", "sensor_quality", "coverage", "firmware_version", "provenance"],
+  "properties": {
+    "schema_version": {"const": "1.2.0-proposal"},
+    "observation_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "observation_interval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["start_ms", "end_ms"],
+      "properties": {"start_ms": {"type": "integer", "minimum": 0}, "end_ms": {"type": "integer", "minimum": 1}}
+    },
+    "feature_schema_version": {"const": "imu-motion-anomaly/1.0.0"},
+    "features": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number"}},
+    "sensor_quality": {"enum": ["valid", "partial", "invalid", "disconnected"]},
+    "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+    "firmware_version": {"type": "string", "minLength": 1, "maxLength": 64},
+    "provenance": {"enum": ["physical", "simulated", "synthetic"]}
+  }
+}

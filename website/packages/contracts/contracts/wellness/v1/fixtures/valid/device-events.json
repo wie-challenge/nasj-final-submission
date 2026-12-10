@@ -1,0 +1,238 @@
+{
+  "reminder_issued": {
+    "event_id": "evt-0001",
+    "event_type": "reminder_issued",
+    "occurred_at": "2026-10-19T08:00:00+01:00",
+    "device_seq": 10,
+    "event_payload": {
+      "reminder_id": "rem-001",
+      "reminder_reason": "inactivity",
+      "scheduled_at": "2026-10-19T08:00:00+01:00"
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  },
+  "reminder_acknowledged": {
+    "event_id": "evt-0002",
+    "event_type": "reminder_acknowledged",
+    "occurred_at": "2026-10-19T08:01:00+01:00",
+    "device_seq": 11,
+    "event_payload": {
+      "reminder_id": "rem-001"
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced",
+    "received_at": "2026-10-19T08:01:30+01:00"
+  },
+  "reminder_snoozed": {
+    "event_id": "evt-0003",
+    "event_type": "reminder_snoozed",
+    "occurred_at": "2026-10-19T08:05:00+01:00",
+    "device_seq": 12,
+    "event_payload": {
+      "reminder_id": "rem-001",
+      "reminder_reason": "manual"
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  },
+  "reminder_dismissed": {
+    "event_id": "evt-0004",
+    "event_type": "reminder_dismissed",
+    "occurred_at": "2026-10-19T08:06:00+01:00",
+    "device_seq": 13,
+    "event_payload": {
+      "reminder_id": "rem-001"
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  },
+  "confirmed_rest": {
+    "event_id": "evt-0005",
+    "event_type": "confirmed_rest",
+    "occurred_at": "2026-10-19T10:00:00+01:00",
+    "device_seq": 14,
+    "event_payload": {
+      "source": "explicit_user",
+      "rest_start_at": "2026-10-19T09:55:00+01:00",
+      "rest_end_at": "2026-10-19T10:00:00+01:00",
+      "duration_ms": 300000
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  },
+  "sensor_availability": {
+    "event_id": "evt-0006",
+    "event_type": "sensor_availability",
+    "occurred_at": "2026-10-19T09:00:00+01:00",
+    "device_seq": 15,
+    "event_payload": {
+      "sensor_status": "ok",
+      "signal_quality": "good",
+      "interval_start_at": "2026-10-19T08:00:00+01:00",
+      "interval_end_at": "2026-10-19T09:00:00+01:00",
+      "covered_ms": 3600000,
+      "expected_ms": 3600000,
+      "missing_intervals": 0,
+      "sample_rate_hz": 50,
+      "sample_rate_unit": "hz"
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  },
+  "sensor_unavailable": {
+    "event_id": "evt-0007",
+    "event_type": "sensor_availability",
+    "occurred_at": "2026-10-19T10:00:00+01:00",
+    "device_seq": 16,
+    "event_payload": {
+      "sensor_status": "unavailable",
+      "signal_quality": "unknown"
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  },
+  "activity_estimate": {
+    "event_id": "evt-0008",
+    "event_type": "activity_estimate",
+    "occurred_at": "2026-10-19T08:00:06+01:00",
+    "device_seq": 17,
+    "event_payload": {
+      "label": "walking",
+      "model_version": "tinyml-mlp/1.0.0",
+      "window_start_at": "2026-10-19T08:00:00+01:00",
+      "window_end_at": "2026-10-19T08:00:06+01:00",
+      "confidence_bp": 9200,
+      "sensors_used": [
+        "accelerometer",
+        "gyroscope"
+      ]
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  },
+  "device_sync": {
+    "event_id": "evt-0009",
+    "event_type": "device_sync",
+    "occurred_at": "2026-10-19T08:10:00+01:00",
+    "device_seq": 18,
+    "event_payload": {
+      "sync_status": "synced",
+      "pending_events_count": 0,
+      "last_sync_at": "2026-10-19T08:10:00+01:00"
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": "wearer-001",
+    "provenance_claimed": "simulated",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  },
+  "physical_reminder": {
+    "event_id": "evt-0010",
+    "event_type": "reminder_issued",
+    "occurred_at": "2026-10-19T11:00:00+01:00",
+    "device_seq": 19,
+    "event_payload": {
+      "reminder_id": "rem-002"
+    },
+    "event_schema_version": "1.1.0",
+    "device": {
+      "device_id": "nasj-sim-001",
+      "model": "nasj-wearable-sim",
+      "firmware_version": "0.1.0",
+      "hardware_revision": "sim-a"
+    },
+    "wearer_ref_claimed": null,
+    "provenance_claimed": "physical",
+    "boot_id": "boot-2026-10-19",
+    "monotonic_ms": 0,
+    "sync_status": "synced"
+  }
+}

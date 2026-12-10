@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.nasj.local/wellness/v1/daily-summary.schema.json",
+  "title": "WellnessDailySummary",
+  "description": "Derived daily summary over the half-open local day [00:00, 00:00+1d) in the declared timezone. Counts are event counts; distinct_* are unique reminder identifiers. confirmed_rest_count is incremented only by explicit confirmed_rest events.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary_schema_version",
+    "summary_date",
+    "timezone",
+    "wearer_ref",
+    "interval_semantics",
+    "reminder_count",
+    "acknowledged_count",
+    "distinct_acknowledged_reminders",
+    "snoozed_count",
+    "distinct_snoozed_reminders",
+    "dismissed_count",
+    "confirmed_rest_count",
+    "coverage",
+    "valid_sensor_coverage",
+    "data_completeness",
+    "sync_status",
+    "provenance_summary",
+    "duplicate_ignored_count",
+    "quarantined_conflict_count",
+    "processor"
+  ],
+  "properties": {
+    "summary_schema_version": {
+      "const": "1.1.0"
+    },
+    "summary_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "IANA time zone. Africa/Tunis is the product default."
+    },
+    "wearer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "interval_semantics": {
+      "const": "half_open_local_day"
+    },
+    "reminder_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "acknowledged_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "distinct_acknowledged_reminders": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "snoozed_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "distinct_snoozed_reminders": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "dismissed_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "confirmed_rest_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "covered_ms",
+        "expected_ms",
+        "method"
+      ],
+      "properties": {
+        "covered_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Union of covered sensor intervals clipped to the local day. Overlaps are counted once.",
+          "maximum": 9007199254740991
+        },
+        "expected_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Union of expected sensor intervals clipped to the local day. Zero means coverage is unavailable, not zero coverage.",
+          "maximum": 9007199254740991
+        },
+        "method": {
+          "enum": [
+            "interval_union",
+            "scalar_sum",
+            "mixed",
+            "none"
+          ]
+        }
+      }
+    },
+    "valid_sensor_coverage": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "covered_ms / expected_ms rounded to six decimals. Null if and only if expected_ms is zero."
+    },
+    "data_completeness": {
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient_data",
+        "no_reminders"
+      ]
+    },
+    "sync_status": {
+      "enum": [
+        "synced",
+        "pending",
+        "partial",
+        "offline",
+        "unknown"
+      ]
+    },
+    "provenance_summary": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "physical",
+          "simulated",
+          "research"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Sorted unique provenances present in the day's accepted valid events."
+    },
+    "duplicate_ignored_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "quarantined_conflict_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "processor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "algorithm_version"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "website-typescript",
+            "ai-backend-python",
+            "iot-simulator"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "algorithm_version": {
+          "const": "wellness-aggregation/1.1.0"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "expected_ms": {
+                "const": 0
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "valid_sensor_coverage": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "valid_sensor_coverage": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  ]
+}

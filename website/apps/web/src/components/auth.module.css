@@ -1,0 +1,320 @@
+.layout {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 100dvh;
+  padding: 120px 4vw;
+  background: var(--green-deep);
+}
+.photograph {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.photograph img {
+  object-fit: cover;
+  object-position: center 56%;
+}
+.layout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(8 62 42 / 94%), rgb(8 62 42 / 15%) 55%, rgb(8 62 42 / 5%));
+}
+.brand {
+  position: absolute;
+  inset-block-start: 52px;
+  inset-inline-start: 3.5vw;
+}
+.brand :global(.wordmark) {
+  width: clamp(220px, 20vw, 340px);
+}
+.brand :global(.wordmark img) {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+.story {
+  position: absolute;
+  inset-inline-start: 3.2vw;
+  inset-block-end: 13%;
+  max-width: 560px;
+  color: var(--ivory);
+}
+.story h2 {
+  padding-inline-start: 24px;
+  border-inline-start: 6px solid var(--gold);
+  color: inherit;
+  font-size: clamp(32px, 3.1vw, 52px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.story p {
+  margin: 20px 0 0;
+  margin-inline-start: 30px;
+  max-width: 450px;
+  font-size: clamp(17px, 1.45vw, 24px);
+  line-height: 1.4;
+}
+.card {
+  width: min(540px, 36vw);
+  padding: 24px 46px 44px;
+  background: var(--ivory);
+  border: 1px solid var(--white);
+  border-radius: 36px;
+  box-shadow: var(--shadow-warm);
+  transform: translateY(-28px);
+}
+.back {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 35px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+}
+.border {
+  position: absolute;
+  inset-block-end: 40px;
+  inset-inline: 0;
+  height: 28px;
+}
+.recovery {
+  justify-content: center;
+}
+.recovery::before {
+  background: linear-gradient(90deg, rgb(9 38 54 / 65%), rgb(9 38 54 / 5%) 70%);
+}
+.recovery .card {
+  width: min(750px, 68vw);
+  padding: 50px 68px 44px;
+  border-radius: 42px;
+  text-align: center;
+  min-height: 706px;
+  transform: none;
+  position: relative;
+  inset-inline-start: 24px;
+}
+.recovery .card :global(.auth-links) a {
+  color: var(--gold-ink);
+}
+.form {
+  max-width: none;
+  width: 100%;
+}
+.form h1,
+.form h2 {
+  font-size: clamp(30px, 2.8vw, 46px);
+  line-height: 1.15;
+  color: var(--green-deep);
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+.form :global(.lead) {
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.5;
+  margin-bottom: 32px;
+  color: var(--muted-foreground);
+}
+.form :global(fieldset) {
+  display: grid;
+  gap: 22px;
+  text-align: start;
+}
+.form :global(.field) {
+  margin: 0;
+}
+.form :global(.field label) {
+  font-size: 16px;
+  color: var(--foreground);
+  font-weight: 600;
+}
+.form :global(.input-wrap input) {
+  height: 58px;
+  border-radius: 13px;
+  background: var(--input-surface);
+  font-size: 16px;
+}
+.form :global(.button) {
+  width: 100%;
+  min-height: 60px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 650;
+  margin-top: 12px;
+}
+.form :global(.auth-links) {
+  margin-top: 30px;
+  font-size: 16px;
+}
+.form :global(.auth-links a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.form :global(.auth-forgot) {
+  top: -4px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+.statusIcon {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 26px;
+  color: var(--navy);
+  background: var(--gold-tint);
+}
+.statusIcon svg {
+  width: 54px;
+  height: 54px;
+  stroke-width: 1.5;
+}
+.recovery .card h1 {
+  color: var(--navy);
+  font-size: clamp(32px, 3.3vw, 54px);
+}
+.recovery .card :global(.lead) {
+  max-width: 560px;
+  margin-inline: auto;
+  font-size: 21px;
+}
+.recovery .card :global(.button) {
+  background: var(--navy);
+  min-height: 72px;
+  font-size: 22px;
+}
+.recovery .card :global(.input-wrap input) {
+  min-height: 64px;
+  font-size: 18px;
+}
+.recovery .card :global(.field label) {
+  font-size: 18px;
+}
+.recovery .statusIcon {
+  width: 118px;
+  height: 118px;
+}
+.recovery .card :global(.auth-links) {
+  margin-top: 36px;
+  font-size: 20px;
+}
+@media (min-width: 1600px) {
+  .card {
+    padding-block: 24px 44px;
+  }
+  .back {
+    margin-bottom: 42px;
+  }
+  .form :global(fieldset) {
+    gap: 28px;
+  }
+}
+@media (max-width: 1100px) {
+  .card {
+    width: 46vw;
+    padding-inline: 30px;
+  }
+  .story {
+    max-width: 42vw;
+  }
+  .story h2 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 750px) {
+  .layout {
+    display: grid;
+    justify-content: stretch;
+    padding: 108px 20px 70px;
+    align-content: center;
+  }
+  .photograph img {
+    object-position: 43% center;
+  }
+  .layout::before {
+    background: rgb(8 62 42 / 62%);
+  }
+  .brand {
+    inset-block-start: 24px;
+    inset-inline-start: 24px;
+  }
+  .brand :global(.wordmark) {
+    width: 220px;
+  }
+  .story {
+    display: none;
+  }
+  .card,
+  .recovery .card {
+    width: 100%;
+    padding: 24px;
+    border-radius: 24px;
+    transform: none;
+    min-height: auto;
+    inset-inline-start: auto;
+  }
+  .back {
+    margin-bottom: 24px;
+  }
+  .border {
+    inset-block-end: 16px;
+    height: 20px;
+  }
+  .form h1 {
+    font-size: 32px;
+  }
+  .form :global(.input-wrap input) {
+    height: 50px;
+  }
+  .form :global(.button) {
+    min-height: 52px;
+  }
+  .statusIcon {
+    width: 76px;
+    height: 76px;
+  }
+  .recovery .statusIcon {
+    width: 76px;
+    height: 76px;
+  }
+  .recovery .card :global(.lead) {
+    font-size: 16px;
+  }
+  .recovery .card :global(.button) {
+    min-height: 52px;
+    font-size: 18px;
+  }
+  .recovery .card :global(.input-wrap input) {
+    min-height: 50px;
+    font-size: 16px;
+  }
+  .form :global(.auth-forgot) {
+    position: static;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .layout {
+    padding-inline: 12px;
+  }
+  .card,
+  .recovery .card {
+    padding-inline: 18px;
+  }
+  .form h1 {
+    font-size: 28px;
+  }
+}

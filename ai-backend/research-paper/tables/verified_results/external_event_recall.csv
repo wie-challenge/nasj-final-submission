@@ -1,0 +1,6 @@
+model,overall_event_recall,events_detected,total_events,matched_new_event_recall,matched_new_events
+kumo_finetuned_epoch_4,0.9833333333333333,59,60,0.48333333333333334,29
+persistence,1.0,60,60,0.65,39
+rolling_median_30s,1.0,60,60,0.6,36
+ewma_alpha_0_1,1.0,60,60,0.6166666666666667,37
+linear_trend_30s,1.0,60,60,0.5833333333333334,35

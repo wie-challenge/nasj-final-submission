@@ -1,0 +1,1190 @@
+{
+  "contract_release": "1.1.0",
+  "cases": [
+    {
+      "name": "reminder_lifecycle",
+      "kind": "daily",
+      "summary_date": "2026-10-19",
+      "events": [
+        {
+          "event_id": "a-1",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:00:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-1",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "a-2",
+          "event_type": "reminder_acknowledged",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:01:00+01:00",
+          "device_seq": 2,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-1",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "a-3",
+          "event_type": "reminder_snoozed",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:05:00+01:00",
+          "device_seq": 3,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-1",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "a-4",
+          "event_type": "reminder_acknowledged",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:10:00+01:00",
+          "device_seq": 4,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-1",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "a-5",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T09:00:00+01:00",
+          "device_seq": 5,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-2",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "a-6",
+          "event_type": "reminder_dismissed",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T09:01:00+01:00",
+          "device_seq": 6,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-2",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "a-7",
+          "event_type": "confirmed_rest",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T10:00:00+01:00",
+          "device_seq": 7,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "a-8",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T23:59:00+01:00",
+          "device_seq": 8,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": 86400000,
+          "expected_ms": 86400000,
+          "interval_start_at": "2026-10-19T00:00:00+01:00",
+          "interval_end_at": "2026-10-20T00:00:00+01:00"
+        }
+      ],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "summary_date": "2026-10-19",
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "interval_semantics": "half_open_local_day",
+        "reminder_count": 2,
+        "acknowledged_count": 2,
+        "distinct_acknowledged_reminders": 1,
+        "snoozed_count": 1,
+        "distinct_snoozed_reminders": 1,
+        "dismissed_count": 1,
+        "confirmed_rest_count": 1,
+        "coverage": {
+          "covered_ms": 86400000,
+          "expected_ms": 86400000,
+          "method": "interval_union"
+        },
+        "valid_sensor_coverage": 1.0,
+        "data_completeness": "complete",
+        "sync_status": "synced",
+        "provenance_summary": [
+          "simulated"
+        ],
+        "duplicate_ignored_count": 0,
+        "quarantined_conflict_count": 0,
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    },
+    {
+      "name": "overlapping_coverage",
+      "kind": "daily",
+      "summary_date": "2026-10-19",
+      "events": [
+        {
+          "event_id": "b-1",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:00:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": 3600000,
+          "expected_ms": 3600000,
+          "interval_start_at": "2026-10-19T08:00:00+01:00",
+          "interval_end_at": "2026-10-19T09:00:00+01:00"
+        },
+        {
+          "event_id": "b-2",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:30:00+01:00",
+          "device_seq": 2,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": 1800000,
+          "expected_ms": 3600000,
+          "interval_start_at": "2026-10-19T08:30:00+01:00",
+          "interval_end_at": "2026-10-19T09:30:00+01:00"
+        },
+        {
+          "event_id": "b-3",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T12:00:00+01:00",
+          "device_seq": 3,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": 1000,
+          "expected_ms": 2000,
+          "interval_start_at": null,
+          "interval_end_at": null
+        }
+      ],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "summary_date": "2026-10-19",
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "interval_semantics": "half_open_local_day",
+        "reminder_count": 0,
+        "acknowledged_count": 0,
+        "distinct_acknowledged_reminders": 0,
+        "snoozed_count": 0,
+        "distinct_snoozed_reminders": 0,
+        "dismissed_count": 0,
+        "confirmed_rest_count": 0,
+        "coverage": {
+          "covered_ms": 3601000,
+          "expected_ms": 5402000,
+          "method": "mixed"
+        },
+        "valid_sensor_coverage": 0.666605,
+        "data_completeness": "partial",
+        "sync_status": "synced",
+        "provenance_summary": [
+          "simulated"
+        ],
+        "duplicate_ignored_count": 0,
+        "quarantined_conflict_count": 0,
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    },
+    {
+      "name": "midnight_attribution",
+      "kind": "daily-multi",
+      "dates": [
+        "2026-10-19",
+        "2026-10-20"
+      ],
+      "events": [
+        {
+          "event_id": "c-1",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T23:59:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-mid",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "c-2",
+          "event_type": "reminder_acknowledged",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-20T00:01:00+01:00",
+          "device_seq": 2,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-mid",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "c-3",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T23:30:00+01:00",
+          "device_seq": 3,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": 3600000,
+          "expected_ms": 3600000,
+          "interval_start_at": "2026-10-19T23:30:00+01:00",
+          "interval_end_at": "2026-10-20T00:30:00+01:00"
+        }
+      ],
+      "expected": [
+        {
+          "summary_schema_version": "1.1.0",
+          "summary_date": "2026-10-19",
+          "timezone": "Africa/Tunis",
+          "wearer_ref": "wearer-001",
+          "interval_semantics": "half_open_local_day",
+          "reminder_count": 1,
+          "acknowledged_count": 0,
+          "distinct_acknowledged_reminders": 0,
+          "snoozed_count": 0,
+          "distinct_snoozed_reminders": 0,
+          "dismissed_count": 0,
+          "confirmed_rest_count": 0,
+          "coverage": {
+            "covered_ms": 1800000,
+            "expected_ms": 1800000,
+            "method": "interval_union"
+          },
+          "valid_sensor_coverage": 1.0,
+          "data_completeness": "complete",
+          "sync_status": "synced",
+          "provenance_summary": [
+            "simulated"
+          ],
+          "duplicate_ignored_count": 0,
+          "quarantined_conflict_count": 0,
+          "processor": {
+            "name": "ai-backend-python",
+            "version": "1.1.0",
+            "algorithm_version": "wellness-aggregation/1.1.0"
+          }
+        },
+        {
+          "summary_schema_version": "1.1.0",
+          "summary_date": "2026-10-20",
+          "timezone": "Africa/Tunis",
+          "wearer_ref": "wearer-001",
+          "interval_semantics": "half_open_local_day",
+          "reminder_count": 0,
+          "acknowledged_count": 1,
+          "distinct_acknowledged_reminders": 1,
+          "snoozed_count": 0,
+          "distinct_snoozed_reminders": 0,
+          "dismissed_count": 0,
+          "confirmed_rest_count": 0,
+          "coverage": {
+            "covered_ms": 1800000,
+            "expected_ms": 1800000,
+            "method": "interval_union"
+          },
+          "valid_sensor_coverage": 1.0,
+          "data_completeness": "no_reminders",
+          "sync_status": "synced",
+          "provenance_summary": [
+            "simulated"
+          ],
+          "duplicate_ignored_count": 0,
+          "quarantined_conflict_count": 0,
+          "processor": {
+            "name": "ai-backend-python",
+            "version": "1.1.0",
+            "algorithm_version": "wellness-aggregation/1.1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "zero_coverage",
+      "kind": "daily",
+      "summary_date": "2026-10-19",
+      "events": [
+        {
+          "event_id": "d-1",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:00:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": 0,
+          "expected_ms": 1000,
+          "interval_start_at": null,
+          "interval_end_at": null
+        }
+      ],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "summary_date": "2026-10-19",
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "interval_semantics": "half_open_local_day",
+        "reminder_count": 0,
+        "acknowledged_count": 0,
+        "distinct_acknowledged_reminders": 0,
+        "snoozed_count": 0,
+        "distinct_snoozed_reminders": 0,
+        "dismissed_count": 0,
+        "confirmed_rest_count": 0,
+        "coverage": {
+          "covered_ms": 0,
+          "expected_ms": 1000,
+          "method": "scalar_sum"
+        },
+        "valid_sensor_coverage": 0.0,
+        "data_completeness": "insufficient_data",
+        "sync_status": "synced",
+        "provenance_summary": [
+          "simulated"
+        ],
+        "duplicate_ignored_count": 0,
+        "quarantined_conflict_count": 0,
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    },
+    {
+      "name": "unavailable_coverage",
+      "kind": "daily",
+      "summary_date": "2026-10-19",
+      "events": [
+        {
+          "event_id": "e-1",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:00:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-u",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "e-2",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T10:00:00+01:00",
+          "device_seq": 2,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "e-3",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T11:00:00+01:00",
+          "device_seq": 3,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        }
+      ],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "summary_date": "2026-10-19",
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "interval_semantics": "half_open_local_day",
+        "reminder_count": 1,
+        "acknowledged_count": 0,
+        "distinct_acknowledged_reminders": 0,
+        "snoozed_count": 0,
+        "distinct_snoozed_reminders": 0,
+        "dismissed_count": 0,
+        "confirmed_rest_count": 0,
+        "coverage": {
+          "covered_ms": 0,
+          "expected_ms": 0,
+          "method": "none"
+        },
+        "valid_sensor_coverage": null,
+        "data_completeness": "complete",
+        "sync_status": "synced",
+        "provenance_summary": [
+          "simulated"
+        ],
+        "duplicate_ignored_count": 0,
+        "quarantined_conflict_count": 0,
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    },
+    {
+      "name": "mixed_provenance",
+      "kind": "daily",
+      "summary_date": "2026-10-19",
+      "events": [
+        {
+          "event_id": "f-1",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:00:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-p",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "f-2",
+          "event_type": "reminder_acknowledged",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:01:00+01:00",
+          "device_seq": 2,
+          "provenance": "research",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-p",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "f-3",
+          "event_type": "confirmed_rest",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T10:00:00+01:00",
+          "device_seq": 3,
+          "provenance": "physical",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        }
+      ],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "summary_date": "2026-10-19",
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "interval_semantics": "half_open_local_day",
+        "reminder_count": 1,
+        "acknowledged_count": 1,
+        "distinct_acknowledged_reminders": 1,
+        "snoozed_count": 0,
+        "distinct_snoozed_reminders": 0,
+        "dismissed_count": 0,
+        "confirmed_rest_count": 1,
+        "coverage": {
+          "covered_ms": 0,
+          "expected_ms": 0,
+          "method": "none"
+        },
+        "valid_sensor_coverage": null,
+        "data_completeness": "complete",
+        "sync_status": "synced",
+        "provenance_summary": [
+          "physical",
+          "research",
+          "simulated"
+        ],
+        "duplicate_ignored_count": 0,
+        "quarantined_conflict_count": 0,
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    },
+    {
+      "name": "partial_sync",
+      "kind": "daily",
+      "summary_date": "2026-10-19",
+      "events": [
+        {
+          "event_id": "g-1",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:00:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "pending",
+          "reminder_id": "rem-s",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "g-2",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T09:00:00+01:00",
+          "device_seq": 2,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        }
+      ],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "summary_date": "2026-10-19",
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "interval_semantics": "half_open_local_day",
+        "reminder_count": 1,
+        "acknowledged_count": 0,
+        "distinct_acknowledged_reminders": 0,
+        "snoozed_count": 0,
+        "distinct_snoozed_reminders": 0,
+        "dismissed_count": 0,
+        "confirmed_rest_count": 0,
+        "coverage": {
+          "covered_ms": 0,
+          "expected_ms": 0,
+          "method": "none"
+        },
+        "valid_sensor_coverage": null,
+        "data_completeness": "partial",
+        "sync_status": "partial",
+        "provenance_summary": [
+          "simulated"
+        ],
+        "duplicate_ignored_count": 0,
+        "quarantined_conflict_count": 0,
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    },
+    {
+      "name": "empty_day",
+      "kind": "daily",
+      "summary_date": "2026-10-19",
+      "events": [],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "summary_date": "2026-10-19",
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "interval_semantics": "half_open_local_day",
+        "reminder_count": 0,
+        "acknowledged_count": 0,
+        "distinct_acknowledged_reminders": 0,
+        "snoozed_count": 0,
+        "distinct_snoozed_reminders": 0,
+        "dismissed_count": 0,
+        "confirmed_rest_count": 0,
+        "coverage": {
+          "covered_ms": 0,
+          "expected_ms": 0,
+          "method": "none"
+        },
+        "valid_sensor_coverage": null,
+        "data_completeness": "insufficient_data",
+        "sync_status": "unknown",
+        "provenance_summary": [],
+        "duplicate_ignored_count": 0,
+        "quarantined_conflict_count": 0,
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    },
+    {
+      "name": "weekly_calendar",
+      "kind": "weekly",
+      "start_date": "2026-10-19",
+      "num_days": 7,
+      "period_kind": "calendar_week",
+      "events": [
+        {
+          "event_id": "h-1",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:00:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-w1",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "h-2",
+          "event_type": "reminder_acknowledged",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T08:01:00+01:00",
+          "device_seq": 2,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-w1",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        },
+        {
+          "event_id": "h-3",
+          "event_type": "sensor_availability",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-19T23:59:00+01:00",
+          "device_seq": 3,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": null,
+          "coverage_ms": 86400000,
+          "expected_ms": 86400000,
+          "interval_start_at": "2026-10-19T00:00:00+01:00",
+          "interval_end_at": "2026-10-20T00:00:00+01:00"
+        },
+        {
+          "event_id": "h-4",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-21T08:00:00+01:00",
+          "device_seq": 4,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-w2",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        }
+      ],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "period": {
+          "kind": "calendar_week",
+          "start_date": "2026-10-19",
+          "end_date": "2026-10-25",
+          "days": 7
+        },
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "total_reminders": 2,
+        "total_acknowledged": 1,
+        "total_snoozed": 0,
+        "total_dismissed": 0,
+        "total_confirmed_rest": 0,
+        "daily_distribution": {
+          "2026-10-19": 1,
+          "2026-10-20": 0,
+          "2026-10-21": 1,
+          "2026-10-22": 0,
+          "2026-10-23": 0,
+          "2026-10-24": 0,
+          "2026-10-25": 0
+        },
+        "coverage": {
+          "covered_ms": 86400000,
+          "expected_ms": 86400000,
+          "method": "sum_of_daily_durations"
+        },
+        "valid_sensor_coverage": 1.0,
+        "days_with_data": 2,
+        "missing_days": [
+          "2026-10-20",
+          "2026-10-22",
+          "2026-10-23",
+          "2026-10-24",
+          "2026-10-25"
+        ],
+        "is_partial_week": true,
+        "provenance_summary": [
+          "simulated"
+        ],
+        "daily_summaries": [
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-19",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 1,
+            "acknowledged_count": 1,
+            "distinct_acknowledged_reminders": 1,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 86400000,
+              "expected_ms": 86400000,
+              "method": "interval_union"
+            },
+            "valid_sensor_coverage": 1.0,
+            "data_completeness": "complete",
+            "sync_status": "synced",
+            "provenance_summary": [
+              "simulated"
+            ],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          },
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-20",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 0,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "insufficient_data",
+            "sync_status": "unknown",
+            "provenance_summary": [],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          },
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-21",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 1,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "complete",
+            "sync_status": "synced",
+            "provenance_summary": [
+              "simulated"
+            ],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          },
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-22",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 0,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "insufficient_data",
+            "sync_status": "unknown",
+            "provenance_summary": [],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          },
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-23",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 0,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "insufficient_data",
+            "sync_status": "unknown",
+            "provenance_summary": [],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          },
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-24",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 0,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "insufficient_data",
+            "sync_status": "unknown",
+            "provenance_summary": [],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          },
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-25",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 0,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "insufficient_data",
+            "sync_status": "unknown",
+            "provenance_summary": [],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          }
+        ],
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    },
+    {
+      "name": "rolling_window",
+      "kind": "weekly",
+      "start_date": "2026-10-19",
+      "num_days": 3,
+      "period_kind": "rolling_days",
+      "events": [
+        {
+          "event_id": "i-1",
+          "event_type": "reminder_issued",
+          "wearer_ref": "wearer-001",
+          "occurred_at": "2026-10-20T08:00:00+01:00",
+          "device_seq": 1,
+          "provenance": "simulated",
+          "validation_state": "valid",
+          "sync_status": "synced",
+          "reminder_id": "rem-r",
+          "coverage_ms": null,
+          "expected_ms": null,
+          "interval_start_at": null,
+          "interval_end_at": null
+        }
+      ],
+      "expected": {
+        "summary_schema_version": "1.1.0",
+        "period": {
+          "kind": "rolling_days",
+          "start_date": "2026-10-19",
+          "end_date": "2026-10-21",
+          "days": 3
+        },
+        "timezone": "Africa/Tunis",
+        "wearer_ref": "wearer-001",
+        "total_reminders": 1,
+        "total_acknowledged": 0,
+        "total_snoozed": 0,
+        "total_dismissed": 0,
+        "total_confirmed_rest": 0,
+        "daily_distribution": {
+          "2026-10-19": 0,
+          "2026-10-20": 1,
+          "2026-10-21": 0
+        },
+        "coverage": {
+          "covered_ms": 0,
+          "expected_ms": 0,
+          "method": "sum_of_daily_durations"
+        },
+        "valid_sensor_coverage": null,
+        "days_with_data": 1,
+        "missing_days": [
+          "2026-10-19",
+          "2026-10-21"
+        ],
+        "is_partial_week": true,
+        "provenance_summary": [
+          "simulated"
+        ],
+        "daily_summaries": [
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-19",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 0,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "insufficient_data",
+            "sync_status": "unknown",
+            "provenance_summary": [],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          },
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-20",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 1,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "complete",
+            "sync_status": "synced",
+            "provenance_summary": [
+              "simulated"
+            ],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          },
+          {
+            "summary_schema_version": "1.1.0",
+            "summary_date": "2026-10-21",
+            "timezone": "Africa/Tunis",
+            "wearer_ref": "wearer-001",
+            "interval_semantics": "half_open_local_day",
+            "reminder_count": 0,
+            "acknowledged_count": 0,
+            "distinct_acknowledged_reminders": 0,
+            "snoozed_count": 0,
+            "distinct_snoozed_reminders": 0,
+            "dismissed_count": 0,
+            "confirmed_rest_count": 0,
+            "coverage": {
+              "covered_ms": 0,
+              "expected_ms": 0,
+              "method": "none"
+            },
+            "valid_sensor_coverage": null,
+            "data_completeness": "insufficient_data",
+            "sync_status": "unknown",
+            "provenance_summary": [],
+            "duplicate_ignored_count": 0,
+            "quarantined_conflict_count": 0,
+            "processor": {
+              "name": "ai-backend-python",
+              "version": "1.1.0",
+              "algorithm_version": "wellness-aggregation/1.1.0"
+            }
+          }
+        ],
+        "processor": {
+          "name": "ai-backend-python",
+          "version": "1.1.0",
+          "algorithm_version": "wellness-aggregation/1.1.0"
+        }
+      }
+    }
+  ]
+}

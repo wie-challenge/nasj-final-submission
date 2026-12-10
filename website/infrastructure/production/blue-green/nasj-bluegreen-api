@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+: "${NODE_BIN:?D5 NODE_BIN is required}"
+: "${RUNTIME_ENV:?D5 runtime environment path is required}"
+: "${RELEASE_PATH:?slot release path is required}"
+: "${API_PORT:?slot API port is required}"
+[[ $RELEASE_PATH == /srv/nasj-releases/* && -d $RELEASE_PATH/apps/api/dist ]]
+exec "$NODE_BIN" --env-file="$RUNTIME_ENV" "$RELEASE_PATH/apps/api/dist/main.js"

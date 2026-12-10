@@ -1,0 +1,29 @@
+dataset_name: physionet_wearable_stress_exercise
+official_url: https://physionet.org/content/wearable-device-dataset/1.0.1/
+download_url: https://physionet-open.s3.amazonaws.com/wearable-device-dataset/1.0.1/
+doi: 10.13026/he0v-tf17
+dataset_release: 1.0.1
+license: ODC-By 1.0
+participant_count: 36
+session_groups:
+  STRESS: 37
+  AEROBIC: 31
+  ANAEROBIC: 32
+checksum_manifest: SHA256SUMS.txt
+sha256_manifest_digest: 9f9b292b0d2827592c328706e16c8ec1855482cb23946ca57218453247579d8c
+signal_sampling_hz:
+  BVP: 64
+  EDA: 4
+  HR: 1
+  ACC: 32
+  TEMP: 4
+signals:
+  - BVP
+  - EDA
+  - HR
+  - IBI
+  - ACC
+  - TEMP
+  - tags
+evaluation_role: external_only
+known_limitations_source: data_constraints.txt

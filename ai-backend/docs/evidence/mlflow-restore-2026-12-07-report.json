@@ -1,0 +1,39 @@
+{
+  "api_probe_checked": true,
+  "original": {
+    "artifact_files": 294,
+    "datasets": 0,
+    "experiment_tags": 0,
+    "experiments": 5,
+    "inputs": 0,
+    "latest_metrics": 698,
+    "metrics": 806,
+    "model_version_tags": 12,
+    "model_versions": 2,
+    "params": 667,
+    "registered_model_aliases": 2,
+    "registered_model_tags": 0,
+    "registered_models": 2,
+    "runs": 58,
+    "tags": 794
+  },
+  "passed": true,
+  "problems": [],
+  "restored": {
+    "artifact_files": 294,
+    "datasets": 0,
+    "experiment_tags": 0,
+    "experiments": 5,
+    "inputs": 0,
+    "latest_metrics": 698,
+    "metrics": 806,
+    "model_version_tags": 12,
+    "model_versions": 2,
+    "params": 667,
+    "registered_model_aliases": 2,
+    "registered_model_tags": 0,
+    "registered_models": 2,
+    "runs": 58,
+    "tags": 794
+  }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 338" width="900" height="338" role="img" aria-label="What the three production switches looked like to a probe">
+<title>What the three production switches looked like to a probe</title>
+<desc>The operator sent an HTTPS readiness probe every 200 ms during each switch. The native upgrade lost 12 of 174 probes (2.51 s). Neither blue-green switch lost any: 23 of 23 and 156 of 156 succeeded.</desc>
+<defs></defs>
+<rect width="900" height="338" fill="#FFFFFF"/>
+<rect x="300" y="14" width="14" height="14" rx="3" fill="#1F7A8C" stroke="none" stroke-width="0"/>
+<text x="322" y="26" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">probe succeeded</text>
+<rect x="450" y="14" width="14" height="14" rx="3" fill="#B42318" stroke="none" stroke-width="0"/>
+<text x="472" y="26" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">probe returned HTTP 503</text>
+<text x="884" y="26" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="end">bar length = number of probes</text>
+<line x1="16" y1="42" x2="884" y2="42" stroke="#D3DCE3" stroke-width="1"/>
+<text x="20" y="78" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">Native release</text>
+<text x="20" y="98" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">took 40.98 s</text>
+<rect x="300" y="62" width="486" height="30" rx="4" fill="#1F7A8C" stroke="none" stroke-width="0"/>
+<rect x="786" y="62" width="36" height="30" rx="4" fill="#B42318" stroke="none" stroke-width="0"/>
+<text x="300" y="114" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#8E1B12" text-anchor="start">12 of 174 probes returned 503</text>
+<text x="500.088" y="114" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#8E1B12" text-anchor="start">observed interruption 2.51 s</text>
+<text x="20" y="158" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">Native to blue adoption</text>
+<text x="20" y="178" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">took 5.22 s</text>
+<rect x="300" y="142" width="69" height="30" rx="4" fill="#1F7A8C" stroke="none" stroke-width="0"/>
+<text x="300" y="194" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1F2D3D" text-anchor="start">23 of 23 probes succeeded</text>
+<text x="476.842" y="194" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">observed interruption 0.00 s</text>
+<text x="20" y="238" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">Blue to green release</text>
+<text x="20" y="258" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">took 36.61 s</text>
+<rect x="300" y="222" width="468" height="30" rx="4" fill="#1F7A8C" stroke="none" stroke-width="0"/>
+<text x="300" y="274" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1F2D3D" text-anchor="start">156 of 156 probes succeeded</text>
+<text x="491.834" y="274" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">observed interruption 0.00 s</text>
+<line x1="16" y1="298" x2="884" y2="298" stroke="#D3DCE3" stroke-width="1"/>
+<text x="20" y="320" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">No failed probe does not prove zero downtime. The 1 min 41 s website job and 22 s AI job are CI job times, not interruptions.</text>
+</svg>

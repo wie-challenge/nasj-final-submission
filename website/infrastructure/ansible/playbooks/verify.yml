@@ -1,0 +1,37 @@
+---
+- name: Verify running NASJ services and ingress
+  hosts: nasj
+  become: true
+  tasks:
+    - name: Verify running services and valid configuration
+      ansible.builtin.shell: |
+        set -eu
+        services_active() {
+          for unit in "$@"; do
+            systemctl is-active --quiet "$unit" || return 1
+          done
+        }
+        if ! services_active nasj-api.service nasj-web.service nasj-worker.service &&
+           ! services_active nasj-api@blue.service nasj-web@blue.service nasj-worker@blue.service &&
+           ! services_active nasj-api@green.service nasj-web@green.service nasj-worker@green.service; then
+          echo "NASJ has no complete running application service set" >&2
+          exit 1
+        fi
+        services_active postgresql.service nginx.service
+        nginx -t
+        sshd -t
+        pg_isready -h 127.0.0.1
+      changed_when: false
+      check_mode: false
+
+    - name: Verify public readiness
+      ansible.builtin.uri:
+        url: "{{ nasj_public_health_url }}"
+        status_code: 200
+        timeout: 10
+        return_content: true
+      register: nasj_public_ready
+      failed_when: >-
+        nasj_public_ready.status != 200 or
+        (nasj_public_ready.content | default('{}') | from_json).status | default('') != 'ready'
+      check_mode: false

@@ -1,0 +1,16 @@
+{
+  "settings_schema_version": "1.1.0",
+  "wearer_ref": "wearer-001",
+  "timezone": "Africa/Tunis",
+  "reminder_interval_ms": 2400000,
+  "rest_reset_ms": 60000,
+  "cooldown_ms": 300000,
+  "provenance": "simulated",
+  "synced_to_physical_device": false,
+  "consent": {
+    "summary_access_allowed": true,
+    "collection_enabled": true,
+    "sync_enabled": false,
+    "research_opt_in": false
+  }
+}

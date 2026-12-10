@@ -1,0 +1,146 @@
+{
+  "contract_release": "1.1.0",
+  "algorithm": "jcs-sha256",
+  "events": {
+    "reminder": {
+      "event_id": "evt-0001",
+      "event_type": "reminder_issued",
+      "occurred_at": "2026-10-19T08:00:00+01:00",
+      "device_seq": 10,
+      "event_payload": {
+        "reminder_id": "rem-001",
+        "reminder_reason": "inactivity",
+        "scheduled_at": "2026-10-19T08:00:00+01:00"
+      },
+      "event_schema_version": "1.1.0",
+      "device": {
+        "device_id": "nasj-sim-001",
+        "model": "nasj-wearable-sim",
+        "firmware_version": "0.1.0",
+        "hardware_revision": "sim-a"
+      },
+      "wearer_ref_claimed": "wearer-001",
+      "provenance_claimed": "simulated",
+      "boot_id": "boot-2026-10-19",
+      "monotonic_ms": 0,
+      "sync_status": "synced"
+    },
+    "confirmed_rest": {
+      "event_id": "evt-0005",
+      "event_type": "confirmed_rest",
+      "occurred_at": "2026-10-19T10:00:00+01:00",
+      "device_seq": 14,
+      "event_payload": {
+        "source": "explicit_user",
+        "rest_start_at": "2026-10-19T09:55:00+01:00",
+        "rest_end_at": "2026-10-19T10:00:00+01:00",
+        "duration_ms": 300000
+      },
+      "event_schema_version": "1.1.0",
+      "device": {
+        "device_id": "nasj-sim-001",
+        "model": "nasj-wearable-sim",
+        "firmware_version": "0.1.0",
+        "hardware_revision": "sim-a"
+      },
+      "wearer_ref_claimed": "wearer-001",
+      "provenance_claimed": "simulated",
+      "boot_id": "boot-2026-10-19",
+      "monotonic_ms": 0,
+      "sync_status": "synced"
+    },
+    "sensor_interval": {
+      "event_id": "evt-0006",
+      "event_type": "sensor_availability",
+      "occurred_at": "2026-10-19T09:00:00+01:00",
+      "device_seq": 15,
+      "event_payload": {
+        "sensor_status": "ok",
+        "signal_quality": "good",
+        "interval_start_at": "2026-10-19T08:00:00+01:00",
+        "interval_end_at": "2026-10-19T09:00:00+01:00",
+        "covered_ms": 3600000,
+        "expected_ms": 3600000,
+        "missing_intervals": 0,
+        "sample_rate_hz": 50,
+        "sample_rate_unit": "hz"
+      },
+      "event_schema_version": "1.1.0",
+      "device": {
+        "device_id": "nasj-sim-001",
+        "model": "nasj-wearable-sim",
+        "firmware_version": "0.1.0",
+        "hardware_revision": "sim-a"
+      },
+      "wearer_ref_claimed": "wearer-001",
+      "provenance_claimed": "simulated",
+      "boot_id": "boot-2026-10-19",
+      "monotonic_ms": 0,
+      "sync_status": "synced"
+    },
+    "device_sync": {
+      "event_id": "evt-0009",
+      "event_type": "device_sync",
+      "occurred_at": "2026-10-19T08:10:00+01:00",
+      "device_seq": 18,
+      "event_payload": {
+        "sync_status": "synced",
+        "pending_events_count": 0,
+        "last_sync_at": "2026-10-19T08:10:00+01:00"
+      },
+      "event_schema_version": "1.1.0",
+      "device": {
+        "device_id": "nasj-sim-001",
+        "model": "nasj-wearable-sim",
+        "firmware_version": "0.1.0",
+        "hardware_revision": "sim-a"
+      },
+      "wearer_ref_claimed": "wearer-001",
+      "provenance_claimed": "simulated",
+      "boot_id": "boot-2026-10-19",
+      "monotonic_ms": 0,
+      "sync_status": "synced"
+    },
+    "unicode_extension": {
+      "event_id": "evt-dg-005",
+      "event_type": "reminder_dismissed",
+      "occurred_at": "2026-10-19T08:06:00+01:00",
+      "device_seq": 13,
+      "event_payload": {
+        "reminder_id": "rem-001"
+      },
+      "event_schema_version": "1.1.0",
+      "device": {
+        "device_id": "nasj-sim-001",
+        "model": "nasj-wearable-sim",
+        "firmware_version": "0.1.0",
+        "hardware_revision": "sim-a"
+      },
+      "wearer_ref_claimed": "wearer-001",
+      "provenance_claimed": "simulated",
+      "boot_id": "boot-2026-10-19",
+      "monotonic_ms": 0,
+      "sync_status": "synced",
+      "extensions": {
+        "note": "café ☕",
+        "nested": {
+          "a": 1,
+          "b": [
+            true,
+            null,
+            3
+          ],
+          "": 4,
+          "😀": 5
+        }
+      }
+    }
+  },
+  "digests": {
+    "reminder": "c48c0ec67f94ca4bb24a3931852039c7494a2c932ae79d30094a03e27e4fc2fb",
+    "confirmed_rest": "54e6480efe0305ca971eff17edeb84755d02128c3122435c30a745a7abb0fff7",
+    "sensor_interval": "2e84c5ad1fd6ca7fdfd8197448d5cf2610fc33fe27b45fbead756818f8cf4fe5",
+    "device_sync": "e7c5f3ba2ee5bee936d44056e9d96ab50068bd24951f19cc27257fa93b81e208",
+    "unicode_extension": "143f5567b543d4370da65fc96896be8f4807f15336921d405245a9b99ec1dce0"
+  }
+}

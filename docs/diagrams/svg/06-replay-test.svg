@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 396" width="900" height="396" role="img" aria-label="The replay test: a release can be delivered only once">
+<title>The replay test: a release can be delivered only once</title>
+<desc>On an isolated guest, release B was verified and activated, then returned to release A by hand. Delivering the same B a second time was rejected before any migration or activation, and nothing changed.</desc>
+<defs><marker id="m1F2D3D" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F2D3D"/></marker></defs>
+<rect width="900" height="396" fill="#FFFFFF"/>
+<rect x="15" y="14" width="150" height="160" rx="7" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="26" y="40.19" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1F2D3D" text-anchor="start">1 Start</text>
+<text x="26" y="62.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">Release A is live on</text>
+<text x="26" y="80.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">guest 22234.</text>
+<rect x="195" y="14" width="150" height="160" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="206" y="40.19" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1F2D3D" text-anchor="start">2 Deliver B</text>
+<text x="206" y="62.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">Main commit</text>
+<text x="206" y="80.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">72caebd2, verified</text>
+<text x="206" y="98.4" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">from run</text>
+<text x="206" y="116.32" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">47342575895,</text>
+<text x="206" y="134.24" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">activated in green.</text>
+<rect x="375" y="14" width="150" height="160" rx="7" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="386" y="40.19" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1F2D3D" text-anchor="start">3 Manual return</text>
+<text x="386" y="62.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">A supported manual</text>
+<text x="386" y="80.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">return puts A back.</text>
+<rect x="555" y="14" width="150" height="160" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="566" y="40.19" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1F2D3D" text-anchor="start">4 Deliver B again</text>
+<text x="566" y="62.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">The same artifact, a</text>
+<text x="566" y="80.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">second time.</text>
+<rect x="735" y="14" width="150" height="160" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.5"/>
+<text x="746" y="40.19" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#8E1B12" text-anchor="start">5 Rejected</text>
+<text x="746" y="62.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#8E1B12" text-anchor="start">The host refuses it</text>
+<text x="746" y="80.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#8E1B12" text-anchor="start">before any migration</text>
+<text x="746" y="98.4" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#8E1B12" text-anchor="start">or activation.</text>
+<path d="M165 94 L195 94" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<path d="M345 94 L375 94" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<path d="M525 94 L555 94" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<path d="M705 94 L735 94" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<text x="15" y="214" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#153D52" text-anchor="start">Live release</text>
+<text x="15" y="288" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#153D52" text-anchor="start">Claim saved on the host for B</text>
+<rect x="35" y="226" width="110" height="34" rx="8" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.4"/>
+<text x="90" y="248" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">Release A</text>
+<rect x="35" y="300" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#9FB0BD" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="90" y="322" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="middle">none</text>
+<rect x="215" y="226" width="110" height="34" rx="8" fill="#E3F4EA" stroke="#2E8B57" stroke-width="1.4"/>
+<text x="270" y="248" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1D6A40" text-anchor="middle">Release B</text>
+<rect x="215" y="300" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#153D52" stroke-width="1.4"/>
+<text x="270" y="322" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">saved</text>
+<rect x="395" y="226" width="110" height="34" rx="8" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.4"/>
+<text x="450" y="248" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">Release A</text>
+<rect x="395" y="300" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#153D52" stroke-width="1.4"/>
+<text x="450" y="322" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">saved</text>
+<rect x="575" y="226" width="110" height="34" rx="8" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.4"/>
+<text x="630" y="248" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">Release A</text>
+<rect x="575" y="300" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#153D52" stroke-width="1.4"/>
+<text x="630" y="322" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">saved</text>
+<rect x="755" y="226" width="110" height="34" rx="8" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.4"/>
+<text x="810" y="248" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">Release A</text>
+<rect x="755" y="300" width="110" height="34" rx="8" fill="#FFFFFF" stroke="#153D52" stroke-width="1.4"/>
+<text x="810" y="322" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">unchanged</text>
+<text x="15" y="366" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">Afterwards, A is still healthy and no pending transaction remains.</text>
+<rect x="502.32" y="351" width="382.68" height="26" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.2"/>
+<text x="693.66" y="368.5" font-family="'Noto Sans Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" fill="#8E1B12" text-anchor="middle">PROVENANCE_REPLAY_REJECTED  ·  DEPLOY_EXIT_CODE=1</text>
+</svg>

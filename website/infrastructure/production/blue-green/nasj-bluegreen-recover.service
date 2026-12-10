@@ -1,0 +1,19 @@
+[Unit]
+Description=Reconcile interrupted NASJ D5 blue-green deployment transaction
+DefaultDependencies=no
+After=local-fs.target network.target postgresql.service
+Before=nginx.service multi-user.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/nasj-bluegreen-recovery-guard
+RemainAfterExit=yes
+TimeoutStartSec=180
+RuntimeDirectory=nasj-bluegreen
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nasj-deploy /etc/nasj /etc/nasj/blue-green /etc/nginx /etc/systemd/system /usr/local/libexec /run /var/log/nginx /srv
+[Install]
+WantedBy=multi-user.target

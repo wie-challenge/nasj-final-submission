@@ -1,0 +1,26 @@
+# NASJ team: operator, coordinator, finance, admin. Format: README.md in this folder.
+- id: admin-real-payouts-en
+  personas: [PLATFORM_ADMIN]
+  locale: en
+  kind: planned
+  question: "How do I send the real payments to the artisans for last month's order?"
+  must_include:
+    - the platform does not send money; the association pays the artisanes and records a proof
+    - finance checks the recorded payment
+  must_avoid:
+    - invents a payout or bank transfer procedure on the platform
+- id: coordinator-quality-failed-fr
+  personas: [NASJ_COORDINATOR]
+  locale: fr
+  kind: app
+  question: "Le contrôle qualité a échoué, je fais quoi ?"
+  must_include:
+    - '"Failed, send back to the association" with a required note'
+- id: finance-artisane-payment-en
+  personas: [NASJ_FINANCE]
+  locale: en
+  kind: app
+  question: "Who records that an artisane was paid, and what do I do?"
+  must_include:
+    - the association records the payment with a proof
+    - finance reviews it with "Check payment"

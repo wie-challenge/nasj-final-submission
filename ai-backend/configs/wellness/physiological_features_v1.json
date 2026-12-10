@@ -1,0 +1,23 @@
+{
+  "schema_id": "nasj.physiological_features",
+  "schema_version": "1.0.0",
+  "cadence_seconds": 1,
+  "observation_window_seconds": 60,
+  "availability": "trailing_only_at_sample_timestamp",
+  "channels": [
+    {"name": "heart_rate_bpm", "unit": "beats_per_minute", "source": "vendor_hr_or_validated_ppg_estimate", "missing": "null"},
+    {"name": "heart_rate_trailing_mean_bpm", "unit": "beats_per_minute", "source": "valid_observations_in_trailing_window", "missing": "null_until_minimum_support"},
+    {"name": "heart_rate_trailing_mad_bpm", "unit": "beats_per_minute", "source": "valid_observations_in_trailing_window", "missing": "null_until_minimum_support"},
+    {"name": "eda_us", "unit": "microsiemens", "source": "calibrated_eda", "missing": "null"},
+    {"name": "eda_trailing_change_us", "unit": "microsiemens", "source": "current_minus_trailing_median", "missing": "null_until_minimum_support"},
+    {"name": "motion_intensity_g", "unit": "g_rms_deviation_from_gravity", "source": "accelerometer_context", "missing": "null"}
+  ],
+  "quality_metadata": ["heart_rate_quality", "eda_quality", "motion_quality", "channel_availability"],
+  "quality_metadata_are_model_channels": false,
+  "optional_channels": {
+    "pulse_rate_variability": {"enabled": false, "requirement": "beat_level_quality_and_valid_interbeat_intervals"}
+  },
+  "normalization": "fit_per_feature_on_training_participants_only_and_persist_parameters",
+  "participant_normalization": false,
+  "retrospective_filtering": false
+}

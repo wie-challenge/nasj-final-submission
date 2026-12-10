@@ -1,0 +1,330 @@
+{
+  "Accept": {
+    "fr": "Accepter",
+    "ar": "قبول"
+  },
+  "Accept price": {
+    "fr": "Accepter le prix",
+    "ar": "قبول السعر"
+  },
+  "Active": {
+    "fr": "Active",
+    "ar": "نشط"
+  },
+  "Add a product": {
+    "fr": "Ajouter un produit",
+    "ar": "إضافة منتج"
+  },
+  "Add an artisane": {
+    "fr": "Ajouter une artisane",
+    "ar": "إضافة حرفية"
+  },
+  "Add to cart": {
+    "fr": "Ajouter au panier",
+    "ar": "إضافة إلى السلة"
+  },
+  "Artisanes": {
+    "fr": "Artisanes",
+    "ar": "الحرفيات"
+  },
+  "Ask for a new price": {
+    "fr": "Demander un nouveau prix",
+    "ar": "طلب سعر جديد"
+  },
+  "Ask the association for a new price": {
+    "fr": "Demander un nouveau prix à l’association",
+    "ar": "طلب سعر جديد من الجمعية"
+  },
+  "Assign artisanes": {
+    "fr": "Affecter les artisanes",
+    "ar": "تعيين الحرفيات"
+  },
+  "Awaiting approval": {
+    "fr": "En attente de validation",
+    "ar": "في انتظار الموافقة"
+  },
+  "Bank transfer": {
+    "fr": "Virement bancaire",
+    "ar": "تحويل بنكي"
+  },
+  "Being made": {
+    "fr": "En fabrication",
+    "ar": "قيد الصنع"
+  },
+  "Billing and delivery details": {
+    "fr": "Informations de facturation et de livraison",
+    "ar": "معلومات الفوترة والتسليم"
+  },
+  "Can your association make this?": {
+    "fr": "Votre association peut-elle la réaliser ?",
+    "ar": "هل تستطيع جمعيتك صنع هذا؟"
+  },
+  "Cancel order": {
+    "fr": "Annuler la commande",
+    "ar": "إلغاء الطلبية"
+  },
+  "Cancelled": {
+    "fr": "Annulée",
+    "ar": "أُلغيت"
+  },
+  "Catalog": {
+    "fr": "Catalogue",
+    "ar": "الكتالوج"
+  },
+  "Check payment": {
+    "fr": "Vérifier le paiement",
+    "ar": "التحقّق من الدفع"
+  },
+  "Choose an association": {
+    "fr": "Choisir une association",
+    "ar": "اختيار جمعية"
+  },
+  "Coming to you": {
+    "fr": "En route vers vous",
+    "ar": "في الطريق إليك"
+  },
+  "Companies and associations": {
+    "fr": "Entreprises et associations",
+    "ar": "الشركات والجمعيات"
+  },
+  "Confirm delivery": {
+    "fr": "Confirmer la livraison",
+    "ar": "تأكيد الاستلام"
+  },
+  "Create a company": {
+    "fr": "Créer une entreprise",
+    "ar": "إنشاء شركة"
+  },
+  "Create an association": {
+    "fr": "Créer une association",
+    "ar": "إنشاء جمعية"
+  },
+  "Create support case": {
+    "fr": "Créer la demande d’aide",
+    "ar": "إنشاء طلب المساعدة"
+  },
+  "Decline": {
+    "fr": "Refuser",
+    "ar": "رفض"
+  },
+  "Delivered": {
+    "fr": "Livrée",
+    "ar": "سُلّمت"
+  },
+  "Delivered to NASJ": {
+    "fr": "Livrée à NASJ",
+    "ar": "سُلّمت إلى NASJ"
+  },
+  "Dhmad secure payment": {
+    "fr": "Paiement sécurisé Dhmad",
+    "ar": "الدفع الآمن عبر Dhmad"
+  },
+  "Download invoice (PDF)": {
+    "fr": "Télécharger la facture (PDF)",
+    "ar": "تنزيل الفاتورة (PDF)"
+  },
+  "Download pro forma (PDF)": {
+    "fr": "Télécharger la pro forma (PDF)",
+    "ar": "تنزيل الفاتورة الأولية (PDF)"
+  },
+  "Download pro forma invoice (PDF)": {
+    "fr": "Télécharger la facture pro forma (PDF)",
+    "ar": "تنزيل الفاتورة الأولية (PDF)"
+  },
+  "Failed, send back to the association": {
+    "fr": "Non conforme, renvoyer à l’association",
+    "ar": "غير مطابق، يُعاد إلى الجمعية"
+  },
+  "Finance": {
+    "fr": "Finance",
+    "ar": "المالية"
+  },
+  "Give her a login": {
+    "fr": "Lui créer un accès",
+    "ar": "منحها حسابًا"
+  },
+  "Handed to NASJ": {
+    "fr": "Remise à NASJ",
+    "ar": "سُلّمت إلى NASJ"
+  },
+  "Help from NASJ": {
+    "fr": "Aide de NASJ",
+    "ar": "مساعدة من NASJ"
+  },
+  "Her login": {
+    "fr": "Son accès",
+    "ar": "حسابها"
+  },
+  "In the catalog": {
+    "fr": "Au catalogue",
+    "ar": "في الكتالوج"
+  },
+  "Invite someone to your team": {
+    "fr": "Inviter quelqu’un dans votre équipe",
+    "ar": "دعوة شخص إلى فريقك"
+  },
+  "Invited": {
+    "fr": "Invité·e",
+    "ar": "مدعو"
+  },
+  "Invited · send again": {
+    "fr": "Invitée · renvoyer",
+    "ar": "مدعوة · إعادة الإرسال"
+  },
+  "Mark almost ready": {
+    "fr": "Marquer presque prête",
+    "ar": "وضع علامة «شبه جاهزة»"
+  },
+  "Mark as received": {
+    "fr": "Marquer comme reçue",
+    "ar": "وضع علامة «استُلمت»"
+  },
+  "Mark invoice as checked": {
+    "fr": "Marquer la facture comme vérifiée",
+    "ar": "وضع علامة «تم التحقّق» على الفاتورة"
+  },
+  "My work": {
+    "fr": "Mon travail",
+    "ar": "عملي"
+  },
+  "Needed by": {
+    "fr": "Pour le",
+    "ar": "مطلوبة بتاريخ"
+  },
+  "Needs changes": {
+    "fr": "À modifier",
+    "ar": "يحتاج إلى تعديل"
+  },
+  "New request": {
+    "fr": "Nouvelle demande",
+    "ar": "طلب جديد"
+  },
+  "Not paid yet": {
+    "fr": "Pas encore payé",
+    "ar": "لم يُدفع بعد"
+  },
+  "Note for NASJ": {
+    "fr": "Note pour NASJ",
+    "ar": "ملاحظة لـ NASJ"
+  },
+  "On its way to the company": {
+    "fr": "En route vers l’entreprise",
+    "ar": "في الطريق إلى الشركة"
+  },
+  "Pack and ship": {
+    "fr": "Emballer et expédier",
+    "ar": "التغليف والشحن"
+  },
+  "Price is fine, send to the company": {
+    "fr": "Le prix convient, l’envoyer à l’entreprise",
+    "ar": "السعر مناسب، أرسله إلى الشركة"
+  },
+  "Propose a price": {
+    "fr": "Proposer un prix",
+    "ar": "اقتراح سعر"
+  },
+  "Quality check": {
+    "fr": "Contrôle qualité",
+    "ar": "فحص الجودة"
+  },
+  "Rate this order": {
+    "fr": "Évaluer cette commande",
+    "ar": "تقييم هذه الطلبية"
+  },
+  "Record payment": {
+    "fr": "Enregistrer le paiement",
+    "ar": "تسجيل الدفع"
+  },
+  "Request sent": {
+    "fr": "Demande envoyée",
+    "ar": "أُرسل الطلب"
+  },
+  "Request something custom": {
+    "fr": "Demander une création sur mesure",
+    "ar": "طلب منتج خاص"
+  },
+  "Resubmit application": {
+    "fr": "Renvoyer la demande",
+    "ar": "إعادة إرسال الطلب"
+  },
+  "Save and continue": {
+    "fr": "Enregistrer et continuer",
+    "ar": "حفظ ومتابعة"
+  },
+  "Search products": {
+    "fr": "Rechercher des produits",
+    "ar": "البحث عن منتجات"
+  },
+  "Send application": {
+    "fr": "Envoyer la demande",
+    "ar": "إرسال الطلب"
+  },
+  "Send custom request": {
+    "fr": "Envoyer la demande sur mesure",
+    "ar": "إرسال الطلب الخاص"
+  },
+  "Send request": {
+    "fr": "Envoyer la demande",
+    "ar": "إرسال الطلب"
+  },
+  "Send to NASJ": {
+    "fr": "Envoyer à NASJ",
+    "ar": "إرسال إلى NASJ"
+  },
+  "Support cases": {
+    "fr": "Demandes d’aide",
+    "ar": "طلبات المساعدة"
+  },
+  "Upload a sheet": {
+    "fr": "Importer un fichier",
+    "ar": "رفع جدول"
+  },
+  "Waiting for approval": {
+    "fr": "En attente de validation",
+    "ar": "في انتظار الموافقة"
+  },
+  "Waiting for review": {
+    "fr": "En attente d’examen",
+    "ar": "في انتظار المراجعة"
+  },
+  "Welcome to NASJ": {
+    "fr": "Bienvenue sur NASJ",
+    "ar": "مرحبًا بك في NASJ"
+  },
+  "What do you need?": {
+    "fr": "De quoi avez-vous besoin ?",
+    "ar": "ماذا تحتاج؟"
+  },
+  "Who are you joining us as?": {
+    "fr": "À quel titre nous rejoignez-vous ?",
+    "ar": "بأيّ صفة تنضمّ إلينا؟"
+  },
+  "Working on it": {
+    "fr": "En cours",
+    "ar": "قيد الإنجاز"
+  },
+  "Your application is in review": {
+    "fr": "Votre demande est en cours d’examen",
+    "ar": "طلبك قيد المراجعة"
+  },
+  "Your cart": {
+    "fr": "Votre panier",
+    "ar": "سلتك"
+  },
+  "Your orders": {
+    "fr": "Vos commandes",
+    "ar": "طلبياتك"
+  },
+  "Your price is ready. Please accept it to start.": {
+    "fr": "Votre prix est prêt. Acceptez-le pour lancer la fabrication.",
+    "ar": "سعرك جاهز. اقبله لبدء العمل."
+  },
+  "Your products": {
+    "fr": "Vos produits",
+    "ar": "منتجاتك"
+  },
+  "Your team": {
+    "fr": "Votre équipe",
+    "ar": "فريقك"
+  }
+}

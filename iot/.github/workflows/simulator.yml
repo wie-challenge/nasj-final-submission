@@ -1,0 +1,63 @@
+name: Local wearable simulator
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: simulator
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.1.0
+        with:
+          version: 11.3.0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: simulator/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level=high
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm demo
+
+  embedded:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: embedded
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify frozen TinyML model header checksums
+        run: |
+          printf '%s  %s\n' \
+            "870ffa93aa8869ddde8f3cbc3e6b03efcc92737fe95e403acfea83a42aa52888" "models/model_fp32.hpp" \
+            "d6e1bb9d9db223149027035c04952627bbfd551213e53a8b2ad448ee51eac4cf" "models/model_int8.hpp" |
+            sha256sum --check --strict
+      - name: Build and test C++17 activity classifier with GCC
+        run: |
+          make clean
+          CXX=g++ make all
+          make test
+      - name: Build and test C++17 activity classifier with Clang
+        run: |
+          make clean
+          CXX=clang++ make all
+          make test
+      - name: Run AddressSanitizer and UndefinedBehaviorSanitizer
+        run: |
+          make clean
+          make sanitize

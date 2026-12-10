@@ -1,0 +1,24 @@
+{
+  "evidence_date": "2026-12-06",
+  "procedure": "offline backup restored into isolated local volumes and probed over the MLflow API",
+  "passed": true,
+  "original": {
+    "experiments": 4,
+    "runs": 52,
+    "registered_models": 2,
+    "registered_model_aliases": 2,
+    "artifact_files": 254
+  },
+  "restored": {
+    "experiments": 4,
+    "runs": 52,
+    "registered_models": 2,
+    "registered_model_aliases": 2,
+    "artifact_files": 254
+  },
+  "notes": [
+    "The restored API probe and metadata/artifact comparison both passed.",
+    "No production MLflow instance or commercial database was involved.",
+    "This record contains counts only; it excludes local paths, credentials, run content, and artifact data."
+  ]
+}

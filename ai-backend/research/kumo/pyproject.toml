@@ -1,0 +1,27 @@
+[project]
+name = "nasj-kumo-research-runner"
+version = "0.1.0"
+description = "Isolated CPU-only research environment for NVIDIA Kumo-Anomaly evaluation."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "kumo-anomaly",
+    "torch==2.7.1",
+    "numpy>=1.26.4,<2",
+    "pandas>=2.2.0,<3",
+    "scikit-learn>=1.5.0,<2",
+    "scipy>=1.13.0,<2",
+    "pyyaml>=6.0,<7",
+    "tqdm>=4.66.0,<5",
+    "psutil>=5.9.0,<6",
+    "huggingface_hub>=0.24.0,<1",
+    "matplotlib>=3.9.0,<4",
+]
+
+[tool.uv.sources]
+kumo-anomaly = { git = "https://github.com/NVIDIA/Kumo-TS.git", rev = "ad459475d1302fc8365e7117e39837a8ecb6a7e3", subdirectory = "Kumo-Anomaly" }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

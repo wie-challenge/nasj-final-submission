@@ -1,0 +1,6 @@
+# NASJ staff who routes orders and checks quality.
+personas: [NASJ_COORDINATOR]
+version: 1
+knowledge: [staff, shared]
+tools: [search_products, list_my_orders, get_order, list_my_notifications,
+  get_my_work]

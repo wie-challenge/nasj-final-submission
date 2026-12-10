@@ -1,0 +1,53 @@
+[Unit]
+Description=NASJ website assistant worker
+After=rabbitmq-server.service
+Requires=rabbitmq-server.service
+OnFailure=nasj-notify@%n.service
+StartLimitIntervalSec=5min
+StartLimitBurst=5
+
+[Service]
+LogNamespace=nasj-ai
+User=nasj-ai
+Group=nasj-ai
+WorkingDirectory=/srv/nasj-ai/current
+LoadCredential=NASJ_CHAT_AMQP_URL:/etc/nasj-ai/worker.amqp-url
+Environment=NASJ_CHAT_PROVIDER={{ ai_assistant_provider }}
+{% if ai_assistant_provider == 'openai_compatible' %}
+LoadCredential=NASJ_CHAT_API_KEY:/etc/nasj-ai/worker.api-key
+{% if ai_assistant_elevenlabs_api_key | default('') | length > 0 %}
+LoadCredential=NASJ_CHAT_ELEVENLABS_API_KEY:/etc/nasj-ai/worker.elevenlabs-key
+{% endif %}
+Environment=NASJ_CHAT_API_BASE_URL={{ ai_assistant_api_base_url }}
+Environment=NASJ_CHAT_MODEL={{ ai_assistant_model }}
+Environment=NASJ_CHAT_FALLBACK_MODEL={{ ai_assistant_fallback_model }}
+Environment=NASJ_CHAT_TOOLS_URL={{ ai_assistant_tools_url }}
+{% endif %}
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/nasj-ai/current/venv/bin/python -m nasj_ai.assistant_v1.worker
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=15s
+MemoryMax={{ ai_assistant_worker_memory_max }}
+CPUQuota={{ ai_assistant_worker_cpu_quota }}
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+{% if ai_assistant_provider == 'fake' %}
+IPAddressDeny=any
+IPAddressAllow=localhost
+{% else %}
+# The model hosts sit behind changing cloud addresses; the worker's approved_api_hosts
+# list limits which AI servers it calls.
+{% endif %}
+UMask=0077
+LogRateLimitIntervalSec=1min
+LogRateLimitBurst=120
+
+[Install]
+WantedBy=multi-user.target

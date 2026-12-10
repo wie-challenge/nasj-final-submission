@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+[[ ${RELEASE_PATH:-} == /srv/nasj-releases/* && -d ${RELEASE_PATH:?}/apps/web ]]
+[[ ${WEB_PORT:-} =~ ^[0-9]{4,5}$ ]]
+cd "$RELEASE_PATH/apps/web"
+exec "${NODE_BIN:?}" node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port "$WEB_PORT"

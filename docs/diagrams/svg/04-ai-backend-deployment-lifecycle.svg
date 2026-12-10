@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 668" width="900" height="668" role="img" aria-label="AI backend release path">
+<title>AI backend release path</title>
+<desc>The AI release is built and signed in CI, travels over a restricted SSH identity, is verified on the host, and is installed in its own directory before the current pointer moves. A failed check rejects it; a failed health check rolls back to the previous release.</desc>
+<defs><marker id="m2E8B57" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E8B57"/></marker><marker id="mB42318" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="mB7791F" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B7791F"/></marker></defs>
+<rect width="900" height="668" fill="#FFFFFF"/>
+<rect x="20" y="14" width="312" height="430" rx="10" fill="none" stroke="#B7791F" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="34" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#7A4E0B" text-anchor="start" letter-spacing="0.8">GITHUB ACTIONS · CI</text>
+<rect x="36" y="44" width="280" height="118.16" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="47" y="70.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">1 Build the release</text>
+<text x="47" y="93.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">An immutable nasj-ai-release artifact.</text>
+<text x="47" y="111.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Source SHA, archive digest, bundle digest</text>
+<text x="47" y="129.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">and protocol nasouj.chat.v1 are bound</text>
+<text x="47" y="146.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">together.</text>
+<rect x="36" y="196" width="280" height="116" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="47" y="230.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">2 Sign an assertion</text>
+<text x="47" y="253.08" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">A canonical release assertion, signed with</text>
+<text x="47" y="271" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">the CI's Ed25519 key</text>
+<text x="47" y="288.92" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">(AI_RELEASE_SIGNING_KEY).</text>
+<path d="M176 162.16 L176 196" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#mB7791F)"/>
+<rect x="36" y="336" width="280" height="108.56" rx="7" fill="#FFFFFF" stroke="#B7791F" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="47" y="361.21" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1F2D3D" text-anchor="start">The assertion records</text>
+<text x="47" y="381.81" font-family="'Noto Sans Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#46586A" text-anchor="start">repository, workflow, ref, sha,</text>
+<text x="47" y="397.81" font-family="'Noto Sans Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#46586A" text-anchor="start">run_id, run_attempt, artifact_id,</text>
+<text x="47" y="413.81" font-family="'Noto Sans Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#46586A" text-anchor="start">artifact_digest, bundle_sha256,</text>
+<text x="47" y="429.81" font-family="'Noto Sans Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="400" fill="#46586A" text-anchor="start">protocol</text>
+<rect x="432" y="14" width="448" height="638" rx="10" fill="none" stroke="#5B6B7B" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="446" y="34" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="start" letter-spacing="0.8">PRODUCTION HOST</text>
+<rect x="448" y="44" width="416" height="98.96" rx="7" fill="#FFFFFF" stroke="#9FB0BD" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="459" y="69.7" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2D3D" text-anchor="start">A delivery channel, not a login</text>
+<text x="459" y="91.92" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Dedicated Ed25519 SSH identity and a forced command. PTY, port,</text>
+<text x="459" y="109.84" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">X11 and agent forwarding are off, the password is locked, and sudo</text>
+<text x="459" y="127.76" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">allows only the deploy helper.</text>
+<rect x="448" y="186" width="270" height="162" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="459" y="216.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">3 Verify, then take the lock</text>
+<text x="459" y="239.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Signature against</text>
+<text x="459" y="257.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">/etc/nasj-ai/release-signing.pub,</text>
+<text x="459" y="275.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">repository and workflow, release identity,</text>
+<text x="459" y="292.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">digest, protocol and replay state. Then it</text>
+<text x="459" y="310.88" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">coordinates with the website's</text>
+<text x="459" y="328.8" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">deployment lock.</text>
+<rect x="738" y="212" width="126" height="84" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.5"/>
+<text x="747" y="239.18" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#8E1B12" text-anchor="start">Any check fails</text>
+<text x="747" y="261.4" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#8E1B12" text-anchor="start">Rejected. Nothing</text>
+<text x="747" y="279.32" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#8E1B12" text-anchor="start">is installed.</text>
+<rect x="448" y="374" width="416" height="100.24" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="459" y="400.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">4 Install, switch, check</text>
+<text x="459" y="423.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Installs the release and its locked dependencies into a new release</text>
+<text x="459" y="441.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">directory, atomically moves /srv/nasj-ai/current, restarts the</text>
+<text x="459" y="459.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Python worker and checks its health.</text>
+<rect x="448" y="548" width="200" height="98" rx="7" fill="#E3F4EA" stroke="#2E8B57" stroke-width="1.5"/>
+<text x="457" y="574.18" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1D6A40" text-anchor="start">Healthy</text>
+<text x="457" y="595.91" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F2D3D" text-anchor="start">The release is live. The previous</text>
+<text x="457" y="613.19" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F2D3D" text-anchor="start">release and the transaction</text>
+<text x="457" y="630.47" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F2D3D" text-anchor="start">record are kept.</text>
+<rect x="664" y="548" width="200" height="98" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.5"/>
+<text x="673" y="582.82" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#8E1B12" text-anchor="start">5 Roll back</text>
+<text x="673" y="604.55" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F2D3D" text-anchor="start">The supported rollback restores</text>
+<text x="673" y="621.83" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F2D3D" text-anchor="start">the previous release.</text>
+<path d="M316 254 L448 254" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#mB7791F)"/>
+<text x="382" y="232" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#7A4E0B" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">artifact +</text>
+<text x="382" y="247" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#7A4E0B" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">assertion</text>
+<text x="382" y="274" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#46586A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">restricted SSH</text>
+<text x="382" y="289" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#46586A" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">forced command</text>
+<path d="M718 254 L738 254" fill="none" stroke="#B42318" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#mB42318)"/>
+<path d="M583 348 L583 374" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#mB7791F)"/>
+<path d="M540 474.24 L540 548" fill="none" stroke="#2E8B57" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m2E8B57)"/>
+<text x="552" y="530" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#2E8B57" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">healthy</text>
+<path d="M756 474.24 L756 548" fill="none" stroke="#B42318" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#mB42318)"/>
+<text x="768" y="530" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#B42318" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">unhealthy</text>
+<rect x="603.518" y="363.8" width="220.964" height="20.4" rx="10.2" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.2"/>
+<text x="714" y="378.08" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#7A4E0B" text-anchor="middle">A restart can interrupt in-flight requests</text>
+</svg>

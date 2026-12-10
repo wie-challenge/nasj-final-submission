@@ -1,0 +1,91 @@
+name: Isolated performance
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 2 * * 2'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Isolated performance profile
+        type: choice
+        required: true
+        default: smoke
+        options: [smoke, load, stress, spike, soak, breakpoint]
+      max_vus:
+        description: Optional lower VU ceiling for the selected profile
+        type: string
+        required: false
+      correctness:
+        description: Run the disposable API integration suite and Nasouj timeout probe
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: performance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  approve:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && ((inputs.profile != 'smoke' && inputs.profile != 'load') || inputs.correctness)
+    runs-on: ubuntu-24.04
+    environment: performance-advanced
+    timeout-minutes: 2
+    steps:
+      - name: Require the advanced environment to be enabled
+        env:
+          ADVANCED_ENABLED: ${{ vars.PERF_ADVANCED_ENABLED }}
+        run: test "$ADVANCED_ENABLED" = yes
+  exercise:
+    needs: approve
+    if: >-
+      always() && !cancelled() &&
+      (needs.approve.result == 'success' ||
+      (needs.approve.result == 'skipped' &&
+      (github.event_name != 'workflow_dispatch' ||
+      (github.ref == 'refs/heads/main' && (inputs.profile == 'smoke' || inputs.profile == 'load') && !inputs.correctness))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      PERF_PROFILE: ${{ inputs.profile || (github.event_name == 'schedule' && 'load' || 'smoke') }}
+      PERF_MAX_VUS: ${{ inputs.max_vus || '' }}
+      PERF_APPROVE_ADVANCED: ${{ needs.approve.result == 'success' && 'yes' || 'no' }}
+      PERF_CHECKOUT_RACE: ${{ inputs.correctness && 'yes' || 'no' }}
+      PERF_ASSISTANT: ${{ inputs.correctness && 'timeout' || 'unconfigured' }}
+      PERF_BROWSER: ${{ github.event_name != 'pull_request' && 'yes' || 'no' }}
+      PERF_P95_MS: ${{ vars.PERF_P95_MS }}
+      PERF_ASSISTANT_P95_MS: ${{ vars.PERF_ASSISTANT_P95_MS }}
+      PERF_ERROR_PERCENT: ${{ vars.PERF_ERROR_PERCENT }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 11.3.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.20.0'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate && pnpm --filter @nasj/contracts build
+      - if: github.event_name != 'pull_request'
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run isolated profile
+        run: pnpm exec tsx --tsconfig apps/api/tsconfig.json performance/scripts/run.ts "$PERF_PROFILE"
+      - name: Verify transactional invariants
+        if: ${{ !cancelled() && inputs.correctness }}
+        env:
+          POSTGRES_TEST_IMAGE: postgres:16.11-alpine
+        run: |
+          set -o pipefail
+          mkdir -p .local/performance
+          pnpm --filter @nasj/api test:integration 2>&1 | tee .local/performance/correctness.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: performance-${{ inputs.profile || (github.event_name == 'schedule' && 'load' || 'smoke') }}-${{ github.run_attempt }}
+          path: .local/performance/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,91 @@
+experiment_name: nasj/wellness/activity-recognition
+tracking_uri: http://127.0.0.1:5000
+seed: 42
+sensitivity_seeds: [7, 123]
+sampling_frequency_hz: 20.0
+window_length: 40
+artifact_output_dir: models/artifacts/wellness/activity/mlp
+artifact_version: v0.1.0
+confidence_thresholds: [0.35, 0.45, 0.55, 0.65, 0.75]
+compact_max_params: 3500
+candidates:
+  - run_name: activity-mlp-minimal-v1
+    hidden_layer_sizes: [16]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: true
+    include_temporal_features: true
+  - run_name: activity-mlp-small-v1
+    hidden_layer_sizes: [32]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: true
+    include_temporal_features: true
+  - run_name: activity-mlp-compact-v1
+    hidden_layer_sizes: [32, 16]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: true
+    include_temporal_features: true
+  - run_name: activity-mlp-compact-unweighted-v1
+    hidden_layer_sizes: [32, 16]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: false
+    include_temporal_features: true
+  - run_name: activity-mlp-compact-l2-v1
+    hidden_layer_sizes: [32, 16]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.001
+    max_iter: 120
+    use_sample_weight: true
+    include_temporal_features: true
+  - run_name: activity-mlp-extended-v1
+    hidden_layer_sizes: [64, 32]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: true
+    include_temporal_features: true
+  - run_name: activity-mlp-extended-unweighted-v1
+    hidden_layer_sizes: [64, 32]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: false
+    include_temporal_features: true
+  - run_name: activity-mlp-deep-v1
+    hidden_layer_sizes: [64, 32, 16]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: true
+    include_temporal_features: true
+  - run_name: activity-mlp-core-v1
+    hidden_layer_sizes: [32, 16]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: true
+    include_temporal_features: false
+  - run_name: activity-mlp-core-unweighted-v1
+    hidden_layer_sizes: [32, 16]
+    learning_rate_init: 0.001
+    batch_size: 256
+    alpha: 0.0001
+    max_iter: 120
+    use_sample_weight: false
+    include_temporal_features: false

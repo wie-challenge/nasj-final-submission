@@ -1,0 +1,51 @@
+{
+  "engineering_qualification": {
+    "causal_prefix_probe_pass": true,
+    "checkpoint_hash_matches_pinned_config": true,
+    "default_batch_is_noncausal": true,
+    "failures": [
+      "peak RSS exceeds pre-registered resource ceiling or is missing"
+    ],
+    "feature_schema_structural_compatibility_pass": true,
+    "frozen_policy_matches_comparison": true,
+    "frozen_threshold_matches_comparison": true,
+    "peak_rss_ceiling_mib": 512,
+    "peak_rss_mib": 703.20703125,
+    "resource_budget_pass": false,
+    "semantic_pretrained_channel_mapping": "UNPROVEN",
+    "status": "FAIL"
+  },
+  "evidence": {
+    "comparison_json_sha256": "e98d180b6e96070b50fb16648c14abc3a82d83d235d47e871bff319fee094f77",
+    "diagnostic_json_sha256": "ecf4693feca9c0d61e197575edfb60d131e85afcb17a13f093fd20b552ec35de",
+    "feature_schema_sha256": "c581d15496a7da2d1be073163f8f19f48e5031d8526b0743ac152d95b53e7428",
+    "held_out_data_tuned": false,
+    "independent_policy_sha256": "09f44f42cae802829684492eeff8ca33941bd7f054b8436672398e6f4eb914ae",
+    "inference_config_sha256": "f6e388d00d070842a20e873e93c502318d2a2bf3ae5fd7427e5e8d36bdae05c4",
+    "missing_policy_fields": [],
+    "missing_required_fields": []
+  },
+  "exploratory_evaluation": {
+    "baseline_context_is_not_context_matched": true,
+    "best_lightweight_baseline_f1": 0.8414634146341463,
+    "event_recall": 0.0,
+    "f1_lift_over_best_baseline": -0.7944045911047345,
+    "false_alerts_per_observation_hour": 13.5,
+    "median_detection_delay_s": null,
+    "meets_proposed_performance_floors": false,
+    "point_f1": 0.04705882352941177,
+    "status": "COMPLETE_DIAGNOSTIC"
+  },
+  "independent_qualification": {
+    "evidence_present": false,
+    "required_events": 100,
+    "required_participants": 20,
+    "status": "NOT_RUN"
+  },
+  "operational_approval": {
+    "activation_authorized": false,
+    "status": "NOT_APPROVED"
+  },
+  "overall_status": "FAIL_ENGINEERING_AND_EXPLORATORY; INDEPENDENT_NOT_RUN; NOT_APPROVED",
+  "schema_version": "nasj.kumo-phase2b-qualification/1"
+}

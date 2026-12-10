@@ -1,0 +1,571 @@
+/* The artisane's own pages (My work, her wellness, help) and the association's view of the
+   women's wellbeing. Made for a phone first: one column, big tap targets (48px and more),
+   few words. Brand colours come from globals.css. */
+
+.page {
+  display: grid;
+  gap: 20px;
+  max-width: 560px;
+  margin-inline: auto;
+  padding-block: 8px 32px;
+  font-size: 1.05rem;
+}
+.hello h1 {
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-size: 1.5rem;
+}
+.hello p {
+  margin: 4px 0 0;
+  color: var(--muted-foreground);
+}
+.section {
+  display: grid;
+  gap: 12px;
+}
+.section h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 1.15rem;
+}
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #fff;
+  font-size: 0.85rem;
+}
+.quiet {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+.error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f6e3dc;
+  color: var(--error);
+}
+
+/* Money: two tiles side by side even on a small phone. */
+.money {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.money > div {
+  display: grid;
+  gap: 2px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+.money svg {
+  color: var(--primary);
+}
+.money strong {
+  font-size: 1.3rem;
+}
+.money span {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+/* Work cards */
+.cards {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+.card[data-new] {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 1px var(--terracotta);
+}
+.cardHead {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cardHead svg {
+  flex: none;
+  color: var(--primary);
+}
+.cardHead h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-weight: 600;
+}
+.facts span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.deadline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-self: start;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--green-tint);
+  color: var(--primary);
+  font-weight: 600;
+}
+.deadline small {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.deadline[data-tone="soon"] {
+  background: #f8ecd2;
+  color: #7a5513;
+}
+.deadline[data-tone="late"] {
+  background: #f6e3dc;
+  color: var(--error);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.yes,
+.no,
+.choice {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.yes {
+  background: var(--primary);
+  color: #fff;
+}
+.no {
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+.yes:disabled,
+.no:disabled,
+.choice:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.choices {
+  display: grid;
+  gap: 8px;
+}
+.choices p {
+  margin: 0;
+  font-weight: 600;
+}
+.choice {
+  justify-content: flex-start;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+.link {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--terracotta-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Done list */
+.doneList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doneList li {
+  display: grid;
+  gap: 2px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.doneList small {
+  color: var(--muted-foreground);
+}
+.helpLink {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-self: start;
+  min-height: 48px;
+  color: var(--terracotta-ink);
+  font-weight: 700;
+}
+
+/* Month calendar */
+.calendar {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+.calendar header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+.calendar header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--muted);
+  color: var(--foreground);
+  cursor: pointer;
+}
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.weekday {
+  padding-block: 4px;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.calendarGrid button {
+  aspect-ratio: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.calendarGrid button[data-today] {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+  font-weight: 700;
+}
+.calendarGrid button[data-tone] {
+  font-weight: 700;
+  cursor: pointer;
+}
+.calendarGrid button[data-tone="due"],
+.calendarGrid button[data-tone="fine"],
+.calendarGrid button[data-tone="done"] {
+  background: var(--green-tint);
+  color: var(--primary);
+}
+.calendarGrid button[data-tone="soon"],
+.calendarGrid button[data-tone="notok"] {
+  background: #f8ecd2;
+  color: #7a5513;
+}
+.calendarGrid button[data-tone="late"],
+.calendarGrid button[data-tone="danger"] {
+  background: #f6e3dc;
+  color: var(--error);
+}
+.calendarGrid button[aria-pressed="true"] {
+  background: var(--primary);
+  color: #fff;
+}
+.dayList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--muted);
+  list-style: none;
+}
+.dayList li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.dayTitle {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Wellness tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tile {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+.tile strong {
+  font-size: 1.35rem;
+}
+.tile > span:last-child {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+.tileIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--primary);
+}
+.tile[data-tone="notok"] .tileIcon {
+  background: #f8ecd2;
+  color: #7a5513;
+}
+.tile[data-tone="danger"] .tileIcon {
+  background: #f6e3dc;
+  color: var(--error);
+}
+
+/* The big state card: fine / not ok / danger. */
+.state {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--green-tint);
+  color: var(--primary);
+}
+.state[data-state="NOT_OK"] {
+  background: #f8ecd2;
+  color: #7a5513;
+}
+.state[data-state="DANGER"] {
+  background: #f6e3dc;
+  color: var(--error);
+}
+.state strong {
+  display: block;
+  font-size: 1.3rem;
+}
+.state small {
+  opacity: 0.85;
+}
+.stateIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #fff;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+.row small {
+  color: var(--muted-foreground);
+}
+
+/* Help: three big choices. */
+.bigChoices {
+  display: grid;
+  gap: 10px;
+}
+.bigChoice {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 72px;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.bigChoice[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--green-tint);
+}
+.bigChoice svg {
+  flex: none;
+  color: var(--primary);
+}
+.textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 2px solid var(--input);
+  border-radius: 14px;
+  background: var(--card);
+  font: inherit;
+}
+
+/* Association: the women's states and the danger alert. */
+.women {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.woman {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+}
+.woman > span:first-of-type {
+  flex: 1;
+  font-weight: 600;
+}
+.badge {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.badge[data-state="NOT_OK"] {
+  background: #f8ecd2;
+  color: #7a5513;
+}
+.badge[data-state="DANGER"] {
+  background: #f6e3dc;
+  color: var(--error);
+}
+.alert {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--error);
+  border-radius: 18px;
+  background: #fbefea;
+  color: var(--foreground);
+}
+.alert h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  color: var(--error);
+}
+.alert p {
+  margin: 0;
+}
+.calls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+.call {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding-inline: 12px;
+  border-radius: 14px;
+  background: var(--error);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.call small {
+  font-weight: 500;
+  opacity: 0.9;
+}
+.alertFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.mapLink {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--terracotta-ink);
+  font-weight: 700;
+}
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--error);
+  color: #fff;
+  font-weight: 700;
+}
+.banner a {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--error);
+  text-decoration: none;
+}

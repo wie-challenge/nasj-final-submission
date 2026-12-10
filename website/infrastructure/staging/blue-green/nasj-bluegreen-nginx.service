@@ -1,0 +1,18 @@
+[Unit]
+Description=NASJ disposable blue-green Nginx
+After=network.target
+
+[Service]
+Type=forking
+PIDFile=/run/nginx-bluegreen.pid
+ExecStart=/usr/sbin/nginx -c /etc/nasj-bluegreen/nginx.conf
+ExecReload=/usr/sbin/nginx -s reload -c /etc/nasj-bluegreen/nginx.conf
+ExecStop=/usr/sbin/nginx -s quit -c /etc/nasj-bluegreen/nginx.conf
+Restart=on-failure
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run /var/lib/nginx /var/log/nginx
+
+[Install]
+WantedBy=multi-user.target

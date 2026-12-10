@@ -1,0 +1,22 @@
+[Unit]
+Description=NASJ API slot %i
+After=network.target postgresql@16-main.service
+Requires=postgresql@16-main.service
+[Service]
+Type=simple
+User=nasj
+Group=nasj
+EnvironmentFile=/etc/nasj/deploy.conf
+EnvironmentFile=/run/nasj-bluegreen/api-%i.env
+ExecStart=/usr/local/libexec/nasj-bluegreen-api
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+SuccessExitStatus=143 SIGTERM
+TimeoutStopSec=30
+KillMode=mixed
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 706" width="900" height="706" role="img" aria-label="When a release goes wrong">
+<title>When a release goes wrong</title>
+<desc>Stop delivery, capture evidence, recover through the supported path (checking schema compatibility first if a migration failed), verify, and rearm only when the cause is understood and the recovery state is clear. Some shortcuts are never taken.</desc>
+<defs><marker id="m1F2D3D" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F2D3D"/></marker><marker id="m2E8B57" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2E8B57"/></marker><marker id="mB42318" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B42318"/></marker><marker id="mB7791F" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B7791F"/></marker></defs>
+<rect width="900" height="706" fill="#FFFFFF"/>
+<rect x="60" y="14" width="400" height="82.32" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="71" y="40.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">1 Stop automatic delivery</text>
+<text x="71" y="63.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Turn off the repository variable and the host authorization</text>
+<text x="71" y="81.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">marker, following the locking procedure.</text>
+<rect x="60" y="116" width="400" height="100.24" rx="7" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="71" y="142.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">2 Capture evidence first</text>
+<text x="71" y="165.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Run, artifact, SHA, sanitized logs, current and previous pointers,</text>
+<text x="71" y="183.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">claims and the pending transaction. Check private and public</text>
+<text x="71" y="201.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">readiness and that exactly one worker owns the queue.</text>
+<polygon points="260,251 385,290 260,329 135,290" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="260" y="294.93" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1F2D3D" text-anchor="middle">Did a migration fail?</text>
+<rect x="496" y="250" width="200" height="93.04" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="505" y="273.7" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2D3D" text-anchor="start">Check the schema first</text>
+<text x="505" y="295.43" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">Establish schema compatibility</text>
+<text x="505" y="312.71" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">before switching application</text>
+<text x="505" y="329.99" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="start">versions.</text>
+<rect x="60" y="352" width="400" height="82.32" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="71" y="378.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">3 Recover the supported way</text>
+<text x="71" y="401.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Deployment recovery, rollback or lifecycle fallback. Keep the</text>
+<text x="71" y="419.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">replay claims.</text>
+<rect x="60" y="452" width="400" height="64.4" rx="7" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="71" y="478.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">4 Verify</text>
+<text x="71" y="501.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Readiness, database integrity, queue health and monitoring.</text>
+<polygon points="260,545 410,588 260,631 110,588" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="260" y="583.8" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">Cause understood and</text>
+<text x="260" y="601.72" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2D3D" text-anchor="middle">recovery state clear?</text>
+<rect x="170" y="656" width="180" height="34" rx="7" fill="#E3F4EA" stroke="#2E8B57" stroke-width="1.5"/>
+<text x="260" y="678.44" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1D6A40" text-anchor="middle">Rearm delivery</text>
+<path d="M260 96.32 L260 116" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<path d="M260 216.24 L260 251" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<path d="M260 329 L260 352" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<text x="270" y="342" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F2D3D" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">no</text>
+<path d="M385 290 L496 290" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#mB7791F)"/>
+<text x="405" y="282" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#B7791F" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">yes</text>
+<path d="M596 343.04 L596 393.16 L460 393.16" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#mB7791F)"/>
+<path d="M260 434.32 L260 452" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<path d="M260 516.4 L260 545" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<path d="M260 631 L260 656" fill="none" stroke="#2E8B57" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m2E8B57)"/>
+<text x="270" y="641" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#2E8B57" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">yes</text>
+<path d="M110 588 L24 588 L24 166.12 L60 166.12" fill="none" stroke="#B42318" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#mB42318)"/>
+<text x="102" y="580" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#B42318" text-anchor="end" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">no</text>
+<text x="40" y="380" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#8E1B12" text-anchor="middle" transform="rotate(-90 40 380)">stay disarmed, keep investigating</text>
+<rect x="520" y="14" width="360" height="214" rx="8" fill="#FDECEA" stroke="#B42318" stroke-width="1.5"/>
+<text x="536" y="40" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#8E1B12" text-anchor="start">Never do these during recovery</text>
+<text x="540" y="76" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#B42318" text-anchor="start">✕</text>
+<text x="562" y="75.72" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">Repoint symlinks by hand</text>
+<text x="540" y="98.92" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#B42318" text-anchor="start">✕</text>
+<text x="562" y="98.64" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">Start both workers</text>
+<text x="540" y="121.84" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#B42318" text-anchor="start">✕</text>
+<text x="562" y="121.56" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">Delete saved claims</text>
+<text x="540" y="144.76" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#B42318" text-anchor="start">✕</text>
+<text x="562" y="144.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">Restore an older database dump</text>
+<text x="540" y="167.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#B42318" text-anchor="start">✕</text>
+<text x="562" y="167.4" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">Hold a lock while calling a helper that takes the</text>
+<text x="562" y="185.32" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">same lock</text>
+<text x="540" y="208.52" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#B42318" text-anchor="start">✕</text>
+<text x="562" y="208.24" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2D3D" text-anchor="start">Use the deploy identity as an administrative shell</text>
+</svg>

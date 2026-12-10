@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.nasj.local/wellness/v1/device-event.schema.json",
+  "title": "WellnessDeviceEvent",
+  "description": "Untrusted, device-submitted wellness event. Every field except event_id, event_schema_version, event_type, device and occurred_at is optional. The payload is discriminated by event_type. Server-owned fields are NOT permitted here; they belong to accepted-event.schema.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_schema_version",
+    "event_type",
+    "device",
+    "occurred_at",
+    "device_seq",
+    "boot_id",
+    "provenance_claimed",
+    "event_payload"
+  ],
+  "properties": {
+    "event_id": {
+      "$ref": "#/$defs/identifier",
+      "description": "Device-generated identifier, unique within (device_id, boot_id). Never trusted as globally unique by the server."
+    },
+    "event_schema_version": {
+      "const": "1.1.0"
+    },
+    "event_type": {
+      "enum": [
+        "reminder_issued",
+        "reminder_acknowledged",
+        "reminder_snoozed",
+        "reminder_dismissed",
+        "confirmed_rest",
+        "sensor_availability",
+        "activity_estimate",
+        "device_sync"
+      ]
+    },
+    "device": {
+      "$ref": "#/$defs/device"
+    },
+    "wearer_ref_claimed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "description": "Wearer identifier asserted by the client. Untrusted until server authorization."
+    },
+    "provenance_claimed": {
+      "description": "Provenance asserted by the emitting source. Untrusted until server assignment.",
+      "enum": [
+        "physical",
+        "simulated",
+        "research"
+      ]
+    },
+    "occurred_at": {
+      "$ref": "#/$defs/timestamp",
+      "description": "Device wall-clock time of the occurrence, RFC 3339 with explicit offset or Z."
+    },
+    "received_at": {
+      "description": "Optional device-side receipt time. Excluded from the canonical digest and never used as the server acceptance time.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "device_seq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Monotonic per (device_id, boot_id) sequence. Reboots start a new boot_id; replay after reboot MUST NOT reuse a sequence."
+    },
+    "boot_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+    },
+    "monotonic_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Device uptime in milliseconds. Meaningful only together with boot_id."
+    },
+    "clock_uncertainty_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 86400000,
+      "description": "Maximum absolute error the device claims for occurred_at. Null means unknown."
+    },
+    "sync_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "synced",
+        "pending",
+        "partial",
+        "offline",
+        null
+      ],
+      "description": "Device-reported synchronization context for this event. Untrusted until the server assigns an accepted event."
+    },
+    "event_payload": {
+      "type": "object",
+      "description": "Event-specific payload. The applicable shape is selected by event_type."
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Forward-compatibility bag. Consumers MUST ignore unknown members; producers MUST NOT put core semantics here.",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "reminder_issued"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "$ref": "#/$defs/reminderPayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "reminder_acknowledged"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "$ref": "#/$defs/reminderPayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "reminder_snoozed"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "$ref": "#/$defs/reminderPayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "reminder_dismissed"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "$ref": "#/$defs/reminderPayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "confirmed_rest"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "$ref": "#/$defs/confirmedRestPayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "sensor_availability"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "$ref": "#/$defs/sensorAvailabilityPayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "activity_estimate"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provenance_claimed": {
+            "enum": [
+              "simulated",
+              "research"
+            ]
+          },
+          "event_payload": {
+            "$ref": "#/$defs/activityEstimatePayload"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "device_sync"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "event_payload": {
+            "$ref": "#/$defs/deviceSyncPayload"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_id",
+        "model",
+        "firmware_version"
+      ],
+      "properties": {
+        "device_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "firmware_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "hardware_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        }
+      }
+    },
+    "reminderPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reminder_id"
+      ],
+      "properties": {
+        "reminder_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "reminder_reason": {
+          "enum": [
+            "inactivity",
+            "manual",
+            "scheduled",
+            "unknown"
+          ]
+        },
+        "scheduled_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "confirmedRestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "description": "Only an explicit user or device-button declaration confirms rest. Inferred stillness MUST use activity_estimate instead.",
+          "enum": [
+            "explicit_user",
+            "explicit_device_button"
+          ]
+        },
+        "rest_start_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rest_end_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "duration_ms"
+          ]
+        },
+        {
+          "required": [
+            "rest_start_at",
+            "rest_end_at"
+          ]
+        }
+      ]
+    },
+    "sensorAvailabilityPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sensor_status",
+        "signal_quality"
+      ],
+      "properties": {
+        "sensor_status": {
+          "enum": [
+            "ok",
+            "unavailable",
+            "fault",
+            "uninitialized"
+          ]
+        },
+        "signal_quality": {
+          "enum": [
+            "good",
+            "degraded",
+            "poor",
+            "unknown"
+          ]
+        },
+        "interval_start_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interval_end_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "covered_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expected_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "missing_intervals": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sample_rate_hz": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "sample_rate_unit": {
+          "const": "hz"
+        }
+      }
+    },
+    "activityEstimatePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "model_version",
+        "window_start_at",
+        "window_end_at"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "walking",
+            "manual_work_proxy",
+            "stationary_proxy",
+            "other",
+            "unknown"
+          ]
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "confidence_bp": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "Classifier confidence in basis points (0..10000). Integer by contract so every event stays digest-safe on every host language."
+        },
+        "window_start_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "window_end_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "sensors_used": {
+          "type": "array",
+          "description": "IMU-only devices list only accelerometer/gyroscope. EDA, PPG and heart rate are not part of this contract.",
+          "items": {
+            "enum": [
+              "accelerometer",
+              "gyroscope"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 2
+        }
+      }
+    },
+    "deviceSyncPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sync_status",
+        "pending_events_count"
+      ],
+      "properties": {
+        "sync_status": {
+          "enum": [
+            "synced",
+            "pending",
+            "partial",
+            "offline"
+          ]
+        },
+        "pending_events_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "last_sync_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

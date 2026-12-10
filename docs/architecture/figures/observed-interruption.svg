@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#24323A}.ct{font-size:24px;font-weight:700}.lab{font-size:16px}.val{font-size:16px;font-weight:700}.note{font-size:14px;fill:#56666D}</style>
+<rect width="900" height="330" fill="#FFFFFF"/>
+<text class="ct" x="28" y="35">Observed service interruption</text>
+<text class="note" x="28" y="58">A zero means no failed probe was observed in that sample; it is not a guarantee.</text>
+<text class="lab" x="243" y="107" text-anchor="end">Native release</text>
+<rect x="255" y="90" width="575" height="24" rx="4" fill="#EEF2F3"/>
+<rect x="255" y="90" width="481.1" height="24" rx="4" fill="#A84C32"/>
+<text class="val" x="746.0833333333333" y="108">2.51 s</text>
+<text class="lab" x="243" y="154" text-anchor="end">Native to blue adoption</text>
+<rect x="255" y="137" width="575" height="24" rx="4" fill="#EEF2F3"/>
+<rect x="255" y="137" width="2.0" height="24" rx="4" fill="#A84C32"/>
+<text class="val" x="267" y="155">0 s</text>
+<text class="lab" x="243" y="201" text-anchor="end">Blue to green release</text>
+<rect x="255" y="184" width="575" height="24" rx="4" fill="#EEF2F3"/>
+<rect x="255" y="184" width="2.0" height="24" rx="4" fill="#A84C32"/>
+<text class="val" x="267" y="202">0 s</text>
+</svg>

@@ -1,0 +1,43 @@
+[
+  {
+    "event": {
+      "event_id": "evt-0002",
+      "event_type": "reminder_acknowledged",
+      "occurred_at": "2026-10-19T08:01:00+01:00",
+      "device_seq": 11,
+      "event_payload": {
+        "reminder_id": "rem-001"
+      },
+      "event_schema_version": "1.1.0",
+      "device": {
+        "device_id": "nasj-sim-001",
+        "model": "nasj-wearable-sim",
+        "firmware_version": "0.1.0",
+        "hardware_revision": "sim-a"
+      },
+      "wearer_ref_claimed": "wearer-001",
+      "provenance_claimed": "simulated",
+      "boot_id": "boot-2026-10-19",
+      "monotonic_ms": 0,
+      "sync_status": "synced",
+      "received_at": "2026-10-19T08:01:30+01:00"
+    },
+    "server": {
+      "accepted_event_id": "accepted-0001",
+      "received_at": "2026-10-19T08:01:31+01:00",
+      "accepted_at": "2026-10-19T08:01:32+01:00",
+      "node_id": "nasj-node-1",
+      "wearer_ref": "wearer-001",
+      "provenance_assigned": "simulated",
+      "validation_state": "valid",
+      "canonical_digest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "digest_algorithm": "jcs-sha256",
+      "source": "simulator",
+      "identity": {
+        "wearer_ref_claimed": "wearer-001",
+        "claim_verified": true,
+        "verified_by": "simulator_marker"
+      }
+    }
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "known_limitations": [
+    "Content reproducibility is declared but byte-for-byte regeneration is not established (release manifests declare byte_reproducible=false).",
+    "No independent preprocessing regeneration was run; this check verifies retained outputs against their manifests and source archive digests.",
+    "This validates participant and temporal row isolation in the retained partitions; it does not prove source dataset clinical validity or label suitability for anomaly ground truth."
+  ],
+  "releases": [
+    {
+      "checksummed_files": 3,
+      "dataset_version": "v0.1.0",
+      "license": "CC BY 4.0",
+      "manifest_byte_reproducible": false,
+      "manifest_content_reproducible": true,
+      "manifest_sha256": "bca9d92a95d03b60ea8217875a8a94ebe5e9b333968ca64a5ba9444ae84ace00",
+      "participant_disjoint": true,
+      "records": 161173,
+      "release": "data/processed/wellness/activity/wisdm/v0.1.0",
+      "reproducibility_status": "CONTENT_ONLY",
+      "splits": {
+        "test": {
+          "participants": 8,
+          "records": 25630
+        },
+        "train": {
+          "participants": 35,
+          "records": 109967
+        },
+        "validation": {
+          "participants": 8,
+          "records": 25576
+        }
+      },
+      "temporal_overlap_across_splits": false
+    },
+    {
+      "checksummed_files": 7,
+      "dataset_version": "v0.1.1",
+      "license": "CC BY 4.0",
+      "manifest_byte_reproducible": false,
+      "manifest_content_reproducible": true,
+      "manifest_sha256": "44bc79d8629e99242ca91c6a0cecdb5b880c32ee4bdefb622474202cc30046ec",
+      "participant_disjoint": true,
+      "records": 161173,
+      "release": "data/processed/wellness/activity/wisdm/v0.1.1",
+      "reproducibility_status": "CONTENT_ONLY",
+      "splits": {
+        "test": {
+          "participants": 8,
+          "records": 25630
+        },
+        "train": {
+          "participants": 35,
+          "records": 109967
+        },
+        "validation": {
+          "participants": 8,
+          "records": 25576
+        }
+      },
+      "temporal_overlap_across_splits": false
+    },
+    {
+      "checksummed_files": 4,
+      "dataset_version": "v0.1.0",
+      "license": "CC BY 4.0",
+      "manifest_byte_reproducible": false,
+      "manifest_content_reproducible": true,
+      "manifest_sha256": "17d451b476a0f06e15c3b2e9e95d98b910197462b466767954bafce7eba121a2",
+      "participant_disjoint": true,
+      "records": 133714,
+      "release": "data/processed/wellness/physiological/ppg_dalia/v0.1.0",
+      "reproducibility_status": "CONTENT_ONLY",
+      "splits": {
+        "calibration": {
+          "participants": 3,
+          "records": 27508
+        },
+        "evaluation": {
+          "participants": 3,
+          "records": 31770
+        },
+        "reference": {
+          "participants": 9,
+          "records": 74436
+        }
+      },
+      "temporal_overlap_across_splits": false
+    },
+    {
+      "checksummed_files": 7,
+      "dataset_version": "v0.1.1",
+      "license": "CC BY 4.0",
+      "manifest_byte_reproducible": false,
+      "manifest_content_reproducible": true,
+      "manifest_sha256": "19a322f5ce6de551dfb8de28ccc2754536865c3e6eb5be817c334839d3ae0bae",
+      "participant_disjoint": true,
+      "records": 133714,
+      "release": "data/processed/wellness/physiological/ppg_dalia/v0.1.1",
+      "reproducibility_status": "CONTENT_ONLY",
+      "splits": {
+        "calibration": {
+          "participants": 3,
+          "records": 27508
+        },
+        "evaluation": {
+          "participants": 3,
+          "records": 31770
+        },
+        "reference": {
+          "participants": 9,
+          "records": 74436
+        }
+      },
+      "temporal_overlap_across_splits": false
+    },
+    {
+      "checksummed_files": 7,
+      "dataset_version": "v0.1.2",
+      "license": "CC BY 4.0",
+      "manifest_byte_reproducible": false,
+      "manifest_content_reproducible": true,
+      "manifest_sha256": "b19d82711290372778fad6789e1307c27ad60a28ed6d6640910a4b0312b84791",
+      "participant_disjoint": true,
+      "records": 133714,
+      "release": "data/processed/wellness/physiological/ppg_dalia/v0.1.2",
+      "reproducibility_status": "CONTENT_ONLY",
+      "splits": {
+        "calibration": {
+          "participants": 3,
+          "records": 27508
+        },
+        "evaluation": {
+          "participants": 3,
+          "records": 31770
+        },
+        "reference": {
+          "participants": 9,
+          "records": 74436
+        }
+      },
+      "temporal_overlap_across_splits": false
+    }
+  ],
+  "schema_version": "nasj.wellness-dataset-qualification/1",
+  "source_archives": {
+    "ppg_dalia": {
+      "archive_sha256": "5772387956e34e2e2dc4c2ddbeb98cb70569d5112fa4c13ee98a17680b84a1f3",
+      "attribution_present": true,
+      "expected_sha256_match": true,
+      "license": "CC BY 4.0",
+      "source_url_present": true
+    },
+    "wisdm": {
+      "archive_sha256": "6e0147f181d8f5275918db65eeb9dc842a0185d37cb6b2f30cbf74ee6e205469",
+      "attribution_present": true,
+      "expected_sha256_match": true,
+      "license": "CC BY 4.0",
+      "source_url_present": true
+    }
+  },
+  "status": "ARTIFACT_INTEGRITY_AND_PARTITION_PASS"
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=NASJ API slot %i
+Requires=postgresql@16-main.service
+After=network.target postgresql@16-main.service
+
+[Service]
+Type=simple
+User=nasj
+Group=nasj
+EnvironmentFile=/etc/nasj/bluegreen/runtime.env
+EnvironmentFile=/run/nasj-bluegreen/api-%i.env
+ExecStart=/usr/local/bin/node --env-file=${RUNTIME_ENV} ${RELEASE_PATH}/apps/api/dist/main.js
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=30
+KillMode=mixed
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

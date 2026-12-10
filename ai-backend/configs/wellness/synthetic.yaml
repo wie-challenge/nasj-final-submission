@@ -1,0 +1,9 @@
+generator_version: 0.1.0
+sampling_frequency_hz: 20.0
+imu_duration_s: 10.0
+physiological_sampling_frequency_hz: 1.0
+physiological_duration_s: 60.0
+num_participants: 6
+known_limitations:
+  - "Synthetic data only; engineered for CI tests, pipeline verification, and controlled anomaly baselines."
+  - "Not validated human artisan or physiological recordings."

@@ -1,0 +1,23 @@
+dataset_name: empatica_e4_stress
+official_url: https://data.mendeley.com/datasets/kb42z77m2g/2
+doi: 10.17632/kb42z77m2g.2
+dataset_release: "2"
+license: CC BY 4.0
+attribution: "Campanella et al., PPG and EDA dataset collected with Empatica E4 for stress assessment, Data in Brief, 2024."
+archive_filename: EmpaticaE4Stress-v2.zip
+original_units:
+  bvp: device-specific digital units
+  eda: microsiemens
+  hr: beats_per_minute
+  ibi: seconds
+  acc: device-specific acceleration units
+  temp: degrees_celsius
+normalized_units:
+  timestamp: seconds_since_session_start
+  heart_rate: beats_per_minute
+  eda: microsiemens
+  ibi: seconds
+known_limitations:
+  - "Download and contents must be verified from the owner-supplied official archive."
+  - "Protocol annotation availability and timing are not verified until files and the associated publication are inspected."
+  - "Empatica E4 sensor outputs are research observations and do not establish NASJ device capability."

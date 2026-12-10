@@ -1,0 +1,7 @@
+# A woman artisan with her own login: her own work and pay, in Tunisian Derja. In agent mode
+# she can also accept, decline or finish her part, and ask NASJ for help.
+personas: [ARTISAN]
+version: 1
+knowledge: [artisane, shared]
+tools: [get_my_artisane_work, propose_my_work_step, propose_help_request]
+derja_first: true

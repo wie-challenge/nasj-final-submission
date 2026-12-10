@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.nasj.local/wellness/v1/settings.schema.json",
+  "title": "WellnessSettings",
+  "description": "Wearer-owned reminder settings and consent. All durations are integer milliseconds (suffix _ms); changing a unit requires a major contract version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "settings_schema_version",
+    "wearer_ref",
+    "timezone",
+    "reminder_interval_ms",
+    "rest_reset_ms",
+    "cooldown_ms",
+    "provenance",
+    "synced_to_physical_device",
+    "consent"
+  ],
+  "properties": {
+    "settings_schema_version": {
+      "const": "1.1.0"
+    },
+    "wearer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "reminder_interval_ms": {
+      "type": "integer",
+      "minimum": 60000,
+      "maximum": 604800000
+    },
+    "rest_reset_ms": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 604800000
+    },
+    "cooldown_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 604800000
+    },
+    "provenance": {
+      "enum": [
+        "physical",
+        "simulated",
+        "research"
+      ]
+    },
+    "synced_to_physical_device": {
+      "type": "boolean"
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary_access_allowed",
+        "collection_enabled",
+        "sync_enabled",
+        "research_opt_in"
+      ],
+      "properties": {
+        "summary_access_allowed": {
+          "type": "boolean"
+        },
+        "collection_enabled": {
+          "type": "boolean"
+        },
+        "sync_enabled": {
+          "type": "boolean"
+        },
+        "research_opt_in": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

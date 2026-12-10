@@ -1,0 +1,23 @@
+dataset_name: ppg_dalia
+adapter_version: 0.1.0
+preprocessing_version: 0.1.0
+target_sampling_frequency_hz: 1.0
+splits:
+  reference: 9
+  calibration: 3
+  evaluation: 3
+injection_types:
+  - sudden_change
+  - sustained_change
+  - gradual_drift
+  - isolated_spike
+  - flatline
+  - missing_interval
+  - motion_artifact
+  - sensor_disconnection
+known_limitations:
+  - "PPG-DaLiA wrist signals come from Empatica E4 devices, not the ESP32-S3 / MAX30102 NASJ bracelet."
+  - "Chest ECG, chest respiration, and skin temperature are excluded from operational model features."
+  - "Reference ECG-derived heart rate is stored only in evaluation annotations, never as an operational input."
+  - "Unannotated original sequences are not medically verified normal data."
+  - "Injected numerical anomalies are synthetic perturbations, not medical events or diagnoses."

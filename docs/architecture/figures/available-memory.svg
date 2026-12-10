@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#24323A}.ct{font-size:24px;font-weight:700}.lab{font-size:16px}.val{font-size:16px;font-weight:700}.note{font-size:14px;fill:#56666D}</style>
+<rect width="900" height="330" fill="#FFFFFF"/>
+<text class="ct" x="28" y="35">Available RAM around staging retirement</text>
+<text class="note" x="28" y="58">Historical host snapshots; reported capacity was 3,914 MiB.</text>
+<text class="lab" x="243" y="107" text-anchor="end">Before retirement</text>
+<rect x="255" y="90" width="575" height="24" rx="4" fill="#EEF2F3"/>
+<rect x="255" y="90" width="344.8" height="24" rx="4" fill="#0F6B60"/>
+<text class="val" x="609.7943280531425" y="108">2347 MiB</text>
+<text class="lab" x="243" y="154" text-anchor="end">After retirement</text>
+<rect x="255" y="137" width="575" height="24" rx="4" fill="#EEF2F3"/>
+<rect x="255" y="137" width="427.9" height="24" rx="4" fill="#0F6B60"/>
+<text class="val" x="692.944557996934" y="155">2913 MiB</text>
+<text class="note" x="255" y="194">Scale maximum: 3914 MiB (reported host capacity)</text>
+</svg>

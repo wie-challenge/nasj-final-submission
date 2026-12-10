@@ -1,0 +1,282 @@
+{
+  "status": "diagnostic_only_consumed_synthetic_fixture_no_tuning",
+  "qualified_operationally": false,
+  "data_policy": {
+    "fixture": "previously evaluated seeded synthetic IMU feature fixture",
+    "held_out_data_tuned": false,
+    "threshold_policy": "99th percentile of the separate seeded 100-row reference scores; unchanged",
+    "model_weights_changed": false
+  },
+  "budget": {
+    "max_inference_calls": 3,
+    "calls_used": 3,
+    "runtime_budget_seconds": 480,
+    "runtime_used_seconds": 78.245,
+    "torch_threads": 1
+  },
+  "checkpoint": {
+    "file_bytes": 29600287,
+    "sha256": "e7c2c06ac290d5ad42c8528caaefea3e6e0cb3d77227d2eca79f81ee427811a5",
+    "state_tensor_count": 260,
+    "state_parameter_count": 2439169,
+    "state_parameter_bytes": 9756676,
+    "embedded_preprocessing_present": false,
+    "embedded_preprocessing_keys": [],
+    "target_dim": 40,
+    "window_length": 100,
+    "split": 10,
+    "scale_factor": 1,
+    "dataset_config": {
+      "window_length": 100,
+      "split": 10,
+      "mask_ratio": 0.5,
+      "scale_factor": 1
+    },
+    "checkpoint_args": {
+      "config": "curriculum_medium.yaml",
+      "dataset": "tsb_ad_merged",
+      "epochs": 300,
+      "run_ai": false,
+      "data_path": null,
+      "batch_size": null,
+      "num_experiments": 1,
+      "local_rank": 0,
+      "world_size": 8,
+      "dist_url": "env://",
+      "dist_timeout_seconds": 7200,
+      "rank": 0
+    }
+  },
+  "input": {
+    "shape": [
+      400,
+      12
+    ],
+    "feature_order": [
+      "accel_magnitude_mean_g",
+      "accel_magnitude_std_g",
+      "accel_magnitude_rms_g",
+      "accel_rms_deviation_g",
+      "gyro_magnitude_mean_dps",
+      "gyro_magnitude_std_dps",
+      "gyro_magnitude_rms_dps",
+      "accel_jerk_rms_g_per_s",
+      "gyro_jerk_rms_dps_per_s",
+      "signal_magnitude_area_g",
+      "active_sample_fraction",
+      "motion_energy_g2"
+    ],
+    "injections": [
+      {
+        "kind": "abrupt_change",
+        "start_row": 100,
+        "end_row_exclusive": 120
+      },
+      {
+        "kind": "sustained_change",
+        "start_row": 180,
+        "end_row_exclusive": 200
+      },
+      {
+        "kind": "repetitive_pattern",
+        "start_row": 260,
+        "end_row_exclusive": 280
+      },
+      {
+        "kind": "gradual_drift",
+        "start_row": 340,
+        "end_row_exclusive": 360
+      }
+    ],
+    "cadence_seconds": 2
+  },
+  "sdk_inference_configuration": {
+    "sdk_version": "1.0.1",
+    "sdk_git_commit": "ad459475d1302fc8365e7117e39837a8ecb6a7e3",
+    "checkpoint_hf_revision": "5724bc9d0459c1cc8b114a67288925298ed380c8",
+    "mode": "retrospective batch; causal probe uses a trailing 100-row prefix",
+    "feature_embedding_mode": "shared_mean_norm_matched_zero_pad",
+    "window_length_rows": 100,
+    "window_step_rows": 10,
+    "window_overlap_fraction": 0.9,
+    "target_dim": 40,
+    "input_channel_count": 12,
+    "padded_channel_count": 28,
+    "score_mask_excludes_padding": true,
+    "nsample": 1,
+    "dpm_solver_steps": 20,
+    "score_aggregation": "mean absolute reconstruction residual across active input channels; generated samples are median-combined by SDK",
+    "threshold_policy": "frozen 99th percentile of existing seeded reference scores; value read from MLflow Phase 2 run"
+  },
+  "evaluation_inference": {
+    "label": "evaluation",
+    "rows": 400,
+    "columns": 12,
+    "target_shape": [
+      400,
+      40
+    ],
+    "reconstruction_shape": [
+      400,
+      40
+    ],
+    "target_dim": 40,
+    "feature_embedding_mode": "shared_mean_norm_matched_zero_pad",
+    "active_feature_count": 12,
+    "padded_feature_count": 28,
+    "wall_seconds": 53.85010358599993,
+    "process_cpu_seconds": 54.10395905,
+    "cpu_cores_equivalent": 1.004714112826072,
+    "throughput_rows_per_second": 7.428026565653495,
+    "rss_before_bytes": 398602240,
+    "rss_after_bytes": 492728320,
+    "peak_rss_bytes": 737366016,
+    "peak_rss_mib": 703.20703125,
+    "input_tensor_bytes_float32": 64000,
+    "mean_active_channel_mae": 0.4267068229556632
+  },
+  "evaluation_metrics": {
+    "threshold": 0.8814394313000011,
+    "tp": 2,
+    "fp": 3,
+    "fn": 78,
+    "precision": 0.4,
+    "recall": 0.025,
+    "f1": 0.04705882352941177,
+    "event_metrics": {
+      "injected_events": 4,
+      "detected_events": 0,
+      "missed_events": 4,
+      "event_recall": 0.0,
+      "predicted_events": 0,
+      "unmatched_detected_events": 0,
+      "mean_detection_delay_s": null,
+      "median_detection_delay_s": null,
+      "unmatched_events_per_hour": 0.0
+    },
+    "strict_post_onset_event_metrics": {
+      "injected_events": 4,
+      "strict_detected_events": 0,
+      "pre_onset_only_events": 0,
+      "strict_event_recall": 0.0,
+      "strict_mean_detection_delay_s": null
+    },
+    "false_alerts_per_observation_hour": 13.5,
+    "score_availability": 1.0
+  },
+  "retrospective_future_perturbation": {
+    "modified_from_row": 300,
+    "probe": "pinned SDK preprocess_dataframe",
+    "prefix_rows_compared": 300,
+    "prefix_max_preprocessed_value_delta": 0.9999400973320007,
+    "prefix_mean_preprocessed_value_delta": 0.14514143764972687,
+    "prefix_values_changed_above_1e-6": 3262,
+    "future_context_affects_past_inputs": true
+  },
+  "causal_prefix_sdk_replay": {
+    "context_rows": 100,
+    "future_modified_after_excluded_row": 200,
+    "scores_identical_with_fixed_seed": true,
+    "max_score_delta": 0.0,
+    "mean_score_delta": 0.0,
+    "actual_sdk_call_completed": true,
+    "emitted_scores_immutable": true
+  },
+  "resource_inference_calls": [
+    {
+      "label": "evaluation",
+      "rows": 400,
+      "columns": 12,
+      "target_shape": [
+        400,
+        40
+      ],
+      "reconstruction_shape": [
+        400,
+        40
+      ],
+      "target_dim": 40,
+      "feature_embedding_mode": "shared_mean_norm_matched_zero_pad",
+      "active_feature_count": 12,
+      "padded_feature_count": 28,
+      "wall_seconds": 53.85010358599993,
+      "process_cpu_seconds": 54.10395905,
+      "cpu_cores_equivalent": 1.004714112826072,
+      "throughput_rows_per_second": 7.428026565653495,
+      "rss_before_bytes": 398602240,
+      "rss_after_bytes": 492728320,
+      "peak_rss_bytes": 737366016,
+      "peak_rss_mib": 703.20703125,
+      "input_tensor_bytes_float32": 64000,
+      "mean_active_channel_mae": 0.4267068229556632
+    },
+    {
+      "label": "causal-prefix",
+      "rows": 100,
+      "columns": 12,
+      "target_shape": [
+        100,
+        40
+      ],
+      "reconstruction_shape": [
+        100,
+        40
+      ],
+      "target_dim": 40,
+      "feature_embedding_mode": "shared_mean_norm_matched_zero_pad",
+      "active_feature_count": 12,
+      "padded_feature_count": 28,
+      "wall_seconds": 11.505798117000268,
+      "process_cpu_seconds": 11.573775143000006,
+      "cpu_cores_equivalent": 1.0059080669857487,
+      "throughput_rows_per_second": 8.691270173795774,
+      "rss_before_bytes": 492773376,
+      "rss_after_bytes": 472371200,
+      "peak_rss_bytes": 531636224,
+      "peak_rss_mib": 507.0078125,
+      "input_tensor_bytes_float32": 16000,
+      "mean_active_channel_mae": 0.5789408778416327
+    },
+    {
+      "label": "causal-prefix-future-changed",
+      "rows": 100,
+      "columns": 12,
+      "target_shape": [
+        100,
+        40
+      ],
+      "reconstruction_shape": [
+        100,
+        40
+      ],
+      "target_dim": 40,
+      "feature_embedding_mode": "shared_mean_norm_matched_zero_pad",
+      "active_feature_count": 12,
+      "padded_feature_count": 28,
+      "wall_seconds": 11.650960754999687,
+      "process_cpu_seconds": 11.701751897999998,
+      "cpu_cores_equivalent": 1.0043593952523198,
+      "throughput_rows_per_second": 8.582983163606295,
+      "rss_before_bytes": 472371200,
+      "rss_after_bytes": 472416256,
+      "peak_rss_bytes": 527585280,
+      "peak_rss_mib": 503.14453125,
+      "input_tensor_bytes_float32": 16000,
+      "mean_active_channel_mae": 0.5789408778416327
+    }
+  ],
+  "runtime_imported_rss_bytes": 398467072,
+  "plots": [
+    "models/artifacts/wellness/anomaly/kumo_imu_phase2/phase2b-diagnostics/phase2b-input-features.png",
+    "models/artifacts/wellness/anomaly/kumo_imu_phase2/phase2b-diagnostics/phase2b-reconstruction-scores.png"
+  ],
+  "diagnostic_arrays": "models/artifacts/wellness/anomaly/kumo_imu_phase2/phase2b-diagnostics/phase2b-diagnostic-arrays.npz",
+  "diagnosis_hypotheses": [
+    "confirmed by SDK source: raw inputs narrower than target_dim are zero-padded and only active input columns are scored",
+    "confirmed by SDK source: absent checkpoint preprocessing uses per-input-batch min-max scaling, so future extrema influence past values",
+    "confirmed by SDK preprocessing probe: future extrema change earlier inputs; baseline event policy also filters isolated one-row alerts, leaving zero qualifying detected events",
+    "trailing-prefix SDK wrapper excludes future rows before inference; the two exact-prefix SDK calls test deterministic immutable current scores",
+    "not established by this experiment: whether the 12 IMU features occupy semantically compatible pretrained checkpoint channels",
+    "not established by this experiment: whether Kumo can meet the independent artisan acceptance policy"
+  ]
+}

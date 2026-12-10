@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-label="Where everything runs">
+<title>Where everything runs</title>
+<desc>Public visitors reach only the live website slot through Nginx. GitHub delivers the website and the AI backend to the same VPS over two separate restricted SSH identities. The AI controller has its own lock and coordinates through a read lock on the website deployment lock. Only the nightly database copy leaves the host.</desc>
+<defs><marker id="m153D52" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#153D52"/></marker><marker id="m153D52s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#153D52"/></marker><marker id="m1F2D3D" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F2D3D"/></marker><marker id="m1F7A8C" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F7A8C"/></marker><marker id="m5B6B7B" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6B7B"/></marker><marker id="mB7791F" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B7791F"/></marker></defs>
+<rect width="900" height="700" fill="#FFFFFF"/>
+<rect x="300" y="10" width="160" height="66" rx="7" fill="#FFFFFF" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="380" y="37.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="middle">Visitors</text>
+<text x="380" y="60" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="middle">browsers</text>
+<rect x="480" y="10" width="160" height="66" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="560" y="37.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="middle">website repo</text>
+<text x="560" y="60" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="middle">GitHub Actions</text>
+<rect x="720" y="10" width="150" height="66" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="795" y="37.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="middle">ai-backend repo</text>
+<text x="795" y="60" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="middle">GitHub Actions</text>
+<rect x="20" y="100" width="860" height="500" rx="10" fill="none" stroke="#5B6B7B" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="34" y="120" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#5B6B7B" text-anchor="start" letter-spacing="0.8">FELCLOUD VPS · SYSTEMD SERVICES</text>
+<rect x="40" y="140" width="390" height="82.32" rx="7" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="51" y="166.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">Nginx</text>
+<text x="51" y="189.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">terminates HTTPS (Let's Encrypt) and sends public traffic to the</text>
+<text x="51" y="207.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">live slot only</text>
+<rect x="40" y="252" width="390" height="180" rx="10" fill="none" stroke="#9FB0BD" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="54" y="272" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#46586A" text-anchor="start" letter-spacing="0.8">WEBSITE SLOTS · ONE IS LIVE</text>
+<rect x="56" y="286" width="170" height="92" rx="7" fill="#E4EEF9" stroke="#2F6DB5" stroke-width="1.5"/>
+<text x="67" y="317.52" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">Blue slot</text>
+<text x="67" y="340.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">web :3100</text>
+<text x="67" y="357.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">API :3101</text>
+<rect x="244" y="286" width="170" height="92" rx="7" fill="#E3F4EA" stroke="#2E8B57" stroke-width="1.5"/>
+<text x="255" y="317.52" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">Green slot</text>
+<text x="255" y="340.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">web :3102</text>
+<text x="255" y="357.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">API :3103</text>
+<text x="235" y="410" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#46586A" text-anchor="middle">Application worker: a singleton, owned by one slot</text>
+<rect x="40" y="482" width="170" height="82.32" rx="7" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="51" y="508.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">PostgreSQL 16</text>
+<text x="51" y="531.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">46 migrations at the</text>
+<text x="51" y="549.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">recorded baseline</text>
+<rect x="290" y="482" width="140" height="100.24" rx="7" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="301" y="508.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">Nightly backup</text>
+<text x="301" y="531.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">encrypted, kept on</text>
+<text x="301" y="549.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">a local volume of</text>
+<text x="301" y="567.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">this VPS</text>
+<rect x="470" y="140" width="250" height="100.24" rx="7" fill="#E3F1F4" stroke="#1F7A8C" stroke-width="1.5"/>
+<text x="481" y="166.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">Website deploy helper</text>
+<text x="481" y="189.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">nasj-deploy: verifies the release,</text>
+<text x="481" y="207.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">checks migrations, prepares the idle</text>
+<text x="481" y="225.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">slot, moves the Nginx route</text>
+<rect x="470" y="290" width="250" height="136.08" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="481" y="316.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">AI deploy helper</text>
+<text x="481" y="339.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">nasj-ai-deploy: takes its own lock, then</text>
+<text x="481" y="357.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">reads the website lock; verifies the</text>
+<text x="481" y="375.04" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">signature and replay state, installs the</text>
+<text x="481" y="392.96" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">release, moves current, restarts the</text>
+<text x="481" y="410.88" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">worker</text>
+<rect x="470" y="470" width="180" height="82.32" rx="7" fill="#FBF0D9" stroke="#B7791F" stroke-width="1.5"/>
+<text x="481" y="496.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">AI worker</text>
+<text x="481" y="519.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">Python 3.12 assistant</text>
+<text x="481" y="537.12" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">worker</text>
+<rect x="720" y="470" width="140" height="64.4" rx="7" fill="#F1F5F8" stroke="#9FB0BD" stroke-width="1.5"/>
+<text x="731" y="496.68" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="start">RabbitMQ</text>
+<text x="731" y="519.2" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="start">loopback only</text>
+<path d="M380 76 L380 140" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<text x="392" y="124" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F2D3D" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">HTTPS</text>
+<path d="M235 222.32 L235 252" fill="none" stroke="#1F2D3D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m1F2D3D)"/>
+<text x="247" y="244" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F2D3D" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">live slot</text>
+<path d="M135 432 L135 482" fill="none" stroke="#5B6B7B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m5B6B7B)"/>
+<text x="147" y="462" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5B6B7B" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SQL</text>
+<path d="M210 523.16 L290 532.12" fill="none" stroke="#5B6B7B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#m5B6B7B)"/>
+<text x="250" y="515.16" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5B6B7B" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">nightly</text>
+<rect x="250" y="630" width="220" height="66" rx="7" fill="#FFFFFF" stroke="#5B6B7B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="360" y="657.48" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1F2D3D" text-anchor="middle">Neon</text>
+<text x="360" y="680" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#46586A" text-anchor="middle">separate off-host recovery copy</text>
+<path d="M360 582.24 L360 630" fill="none" stroke="#5B6B7B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#m5B6B7B)"/>
+<text x="372" y="622" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5B6B7B" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">off-host copy</text>
+<path d="M560 76 L560 140" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#m1F7A8C)"/>
+<text x="572" y="124" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F7A8C" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">restricted SSH</text>
+<path d="M795 76 L795 340 L720 340" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#mB7791F)"/>
+<text x="785" y="268" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#B7791F" text-anchor="end" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">restricted SSH</text>
+<path d="M470 190 L450 190 L450 350 L430 350" fill="none" stroke="#1F7A8C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#m1F7A8C)"/>
+<text x="463" y="306" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1F7A8C" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke" transform="rotate(-90 463 306)">prepare, switch</text>
+<path d="M565 426.08 L565 470" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 4" marker-end="url(#mB7791F)"/>
+<text x="577" y="454" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#B7791F" text-anchor="start" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">install, restart</text>
+<path d="M720 502.2 L650 511.16" fill="none" stroke="#5B6B7B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m5B6B7B)"/>
+<text x="685" y="503.16" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5B6B7B" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">consumes</text>
+<path d="M595 240.24 L595 290" fill="none" stroke="#153D52" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m153D52)" marker-start="url(#m153D52s)"/>
+<rect x="519.399" y="254.375" width="151.203" height="21.25" rx="10.625" fill="#153D52" stroke="none" stroke-width="1.2"/>
+<text x="595" y="269.25" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">website deployment lock</text>
+<line x1="560" y1="646" x2="598" y2="646" stroke="#1F2D3D" stroke-width="1.8"/>
+<text x="608" y="650.42" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#46586A" text-anchor="start">traffic and data</text>
+<line x1="560" y1="666" x2="598" y2="666" stroke="#1F7A8C" stroke-width="1.8" stroke-dasharray="7 4"/>
+<text x="608" y="670.42" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#46586A" text-anchor="start">release delivery (teal website, amber AI)</text>
+<line x1="560" y1="686" x2="598" y2="686" stroke="#5B6B7B" stroke-width="1.8" stroke-dasharray="2 5"/>
+<text x="608" y="690.42" font-family="Carlito, Calibri, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#46586A" text-anchor="start">backup copy</text>
+</svg>

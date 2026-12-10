@@ -1,0 +1,24 @@
+[Unit]
+Description=NASJ singleton worker slot %i
+After=network.target postgresql@16-main.service
+Requires=postgresql@16-main.service
+[Service]
+Type=simple
+User=nasj
+Group=nasj
+StateDirectory=nasj-bluegreen-worker
+StateDirectoryMode=0700
+EnvironmentFile=/etc/nasj/deploy.conf
+EnvironmentFile=/run/nasj-bluegreen/worker-%i.env
+ExecStart=/usr/bin/flock -n /var/lib/nasj-bluegreen-worker/worker.lock /usr/local/libexec/nasj-bluegreen-worker
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+SuccessExitStatus=143 SIGTERM
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077

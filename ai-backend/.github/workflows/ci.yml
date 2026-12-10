@@ -1,0 +1,311 @@
+name: AI backend checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      wellness_qualification_release_tag:
+        description: Immutable private GitHub Release tag that retains the qualification bundle
+        required: false
+        type: string
+      wellness_qualification_asset_name:
+        description: Exact release asset filename
+        required: false
+        type: string
+      wellness_qualification_bundle_sha256:
+        description: Independently trusted SHA-256 for that exact bundle
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: ai-backend-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install uv==0.13.1
+      - run: uv sync --locked --all-extras --python '${{ matrix.python }}'
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .
+      - run: uv run --frozen mypy src tests scripts
+      - run: uv run --frozen pytest
+      - name: Wellness contract drift and cross-language fixture parity
+        run: |
+          uv run --frozen python scripts/verify_wellness_contracts.py
+          uv run --frozen pytest tests/unit/test_wellness_canonical_contracts.py
+      - run: uv run --frozen python scripts/check_content.py
+      - run: bash -n scripts/deploy/nasj-ai-deploy.sh scripts/deploy/nasj-ai-ssh-command.sh
+      - run: python3 scripts/deploy/test_nasj_ai_deploy.py
+      - name: Dependency security audit
+        run: uv run --frozen --with pip-audit pip-audit --progress-spinner off
+      - run: uv build
+      - name: Verify installed wheel imports independently of the source tree
+        run: |
+          uv venv /tmp/nasj-ai-wheel-check --python '${{ matrix.python }}'
+          uv pip install --python /tmp/nasj-ai-wheel-check/bin/python dist/*.whl
+          cd /tmp
+          /tmp/nasj-ai-wheel-check/bin/python -I - <<'PY'
+          from nasj_ai.assistant_v1.worker import main
+          from nasj_ai.main import create_app
+
+          assert callable(main)
+          assert callable(create_app)
+          PY
+      - name: Package immutable versioned release artifact (Python 3.12)
+        if: matrix.python == '3.12'
+        run: |
+          mkdir -p /tmp/ai-release
+          cp dist/*.whl pyproject.toml uv.lock /tmp/ai-release/
+          python scripts/fetch_kumo_model.py --output /tmp/ai-release/models/artifacts/wellness/anomaly/kumo/pretrained/upstream_5724bc9d0459
+          printf '{"sha":"%s","protocol":"nasouj.chat.v1","python":"%s","kumo_checkpoint_sha256":"e7c2c06ac290d5ad42c8528caaefea3e6e0cb3d77227d2eca79f81ee427811a5","kumo_checkpoint_revision":"5724bc9d0459c1cc8b114a67288925298ed380c8"}\n' "${{ github.sha }}" "${{ matrix.python }}" > /tmp/ai-release/.release.json
+          bundle="nasj-ai-release-${{ github.sha }}.tar.gz"
+          (cd /tmp/ai-release && tar -czf "$GITHUB_WORKSPACE/$bundle" .release.json pyproject.toml uv.lock models ./*.whl)
+          sha256sum "$bundle" > "$bundle.sha256"
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.12'
+        with:
+          name: nasj-ai-release
+          path: |
+            nasj-ai-release-${{ github.sha }}.tar.gz
+            nasj-ai-release-${{ github.sha }}.tar.gz.sha256
+          retention-days: 14
+
+  artifact-backed-wellness-qualification:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      (inputs.wellness_qualification_release_tag != '' ||
+      inputs.wellness_qualification_asset_name != '' ||
+      inputs.wellness_qualification_bundle_sha256 != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: ai-backend
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.13.1
+      - name: Retrieve and verify immutable private release asset
+        id: retrieve
+        working-directory: ai-backend
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUALIFICATION_RELEASE_TAG: ${{ inputs.wellness_qualification_release_tag }}
+          QUALIFICATION_ASSET_NAME: ${{ inputs.wellness_qualification_asset_name }}
+          QUALIFICATION_BUNDLE_SHA256: ${{ inputs.wellness_qualification_bundle_sha256 }}
+        run: |
+          set -Eeuo pipefail
+          [[ "$QUALIFICATION_RELEASE_TAG" =~ ^[A-Za-z0-9._-]{1,128}$ ]]
+          [[ "$QUALIFICATION_ASSET_NAME" =~ ^[A-Za-z0-9._-]{1,200}$ ]]
+          [[ "$QUALIFICATION_BUNDLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${QUALIFICATION_RELEASE_TAG}" > /tmp/release.json
+          python - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+          release = json.loads(Path("/tmp/release.json").read_text())
+          if release.get("tag_name") != os.environ["QUALIFICATION_RELEASE_TAG"]:
+              raise SystemExit("release tag mismatch")
+          if release.get("draft") or release.get("prerelease") or release.get("immutable") is not True:
+              raise SystemExit("release must be published, stable, and immutable")
+          matches = [a for a in release.get("assets", []) if a.get("name") == os.environ["QUALIFICATION_ASSET_NAME"]]
+          if len(matches) != 1:
+              raise SystemExit("expected exactly one release asset with the requested name")
+          asset = matches[0]
+          if asset.get("state") != "uploaded" or not 0 < asset.get("size", 0) <= 1073741824:
+              raise SystemExit("release asset is not uploaded or exceeds the 1 GiB size limit")
+          digest = asset.get("digest") or ""
+          expected = "sha256:" + os.environ["QUALIFICATION_BUNDLE_SHA256"]
+          if digest and digest != expected:
+              raise SystemExit("GitHub release asset digest does not match trusted SHA-256")
+          Path("/tmp/asset-id").write_text(str(asset["id"]))
+          Path("/tmp/asset-size").write_text(str(asset["size"]))
+          PY
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 --fail --location --retry 3 \
+            --max-filesize 1073741824 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/octet-stream' \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/assets/$(cat /tmp/asset-id)" \
+            --output /tmp/wellness-qualification.tar.gz
+          test "$(stat -c %s /tmp/wellness-qualification.tar.gz)" = "$(cat /tmp/asset-size)"
+          printf '%s  %s\n' "$QUALIFICATION_BUNDLE_SHA256" \
+            /tmp/wellness-qualification.tar.gz | sha256sum --check --status
+      - name: Unpack allowlisted artifacts and run skipped qualification suites
+        id: qualify
+        working-directory: ai-backend
+        env:
+          QUALIFICATION_RELEASE_TAG: ${{ inputs.wellness_qualification_release_tag }}
+          QUALIFICATION_ASSET_NAME: ${{ inputs.wellness_qualification_asset_name }}
+          QUALIFICATION_BUNDLE_SHA256: ${{ inputs.wellness_qualification_bundle_sha256 }}
+        run: |
+          set -Eeuo pipefail
+          uv sync --locked --all-extras --python 3.12
+          uv run --frozen python scripts/unpack_wellness_qualification_bundle.py \
+            /tmp/wellness-qualification.tar.gz \
+            --expected-sha256 "$QUALIFICATION_BUNDLE_SHA256"
+          set +e
+          uv run --frozen pytest \
+            tests/unit/test_anomaly_baseline.py \
+            tests/unit/test_anomaly_phase4c.py \
+            tests/unit/test_anomaly_kumo.py \
+            tests/unit/test_phase3e_selection.py \
+            tests/unit/test_phase3f_embedded.py \
+            tests/unit/test_phase7a_ci_and_lifecycle.py \
+            --junitxml=/tmp/wellness-qualification-junit.xml
+          qualification_status=$?
+          set -e
+          export QUALIFICATION_STATUS="$qualification_status"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path("/tmp/wellness-qualification-evidence.json").write_text(json.dumps({
+              "schema_version": "nasj.artifact-backed-qualification/1",
+              "release_tag": os.environ["QUALIFICATION_RELEASE_TAG"],
+              "asset_name": os.environ["QUALIFICATION_ASSET_NAME"],
+              "trusted_sha256": os.environ["QUALIFICATION_BUNDLE_SHA256"],
+              "qualification_status": "PASS" if int(os.environ["QUALIFICATION_STATUS"]) == 0 else "FAIL",
+              "tests_exit_code": int(os.environ["QUALIFICATION_STATUS"]),
+          }, indent=2, sort_keys=True) + "\n")
+          PY
+          exit "$qualification_status"
+      - name: Write machine-readable qualification outcome
+        if: always()
+        working-directory: ai-backend
+        env:
+          RELEASE_TAG: ${{ inputs.wellness_qualification_release_tag }}
+          ASSET_NAME: ${{ inputs.wellness_qualification_asset_name }}
+          TRUSTED_SHA256: ${{ inputs.wellness_qualification_bundle_sha256 }}
+          RETRIEVAL_OUTCOME: ${{ steps.retrieve.outcome }}
+          QUALIFICATION_OUTCOME: ${{ steps.qualify.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          passed = os.environ.get("RETRIEVAL_OUTCOME") == "success" and os.environ.get("QUALIFICATION_OUTCOME") == "success"
+          junit = Path("/tmp/wellness-qualification-junit.xml")
+          counts = None
+          if junit.is_file():
+              root = ET.parse(junit).getroot()
+              counts = {key: int(root.attrib.get(key, "0")) for key in ("tests", "failures", "errors", "skipped")}
+          Path("/tmp/wellness-qualification-evidence.json").write_text(json.dumps({
+              "schema_version": "nasj.artifact-backed-qualification/1",
+              "release_tag": os.environ.get("RELEASE_TAG", ""),
+              "asset_name": os.environ.get("ASSET_NAME", ""),
+              "trusted_sha256": os.environ.get("TRUSTED_SHA256", ""),
+              "retrieval_outcome": os.environ.get("RETRIEVAL_OUTCOME", "not_run"),
+              "qualification_outcome": os.environ.get("QUALIFICATION_OUTCOME", "not_run"),
+              "test_counts": counts,
+              "qualification_status": "PASS" if passed else "FAIL",
+          }, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Upload machine-readable qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wellness-artifact-qualification-evidence
+          path: |
+            /tmp/wellness-qualification-evidence.json
+            /tmp/wellness-qualification-junit.xml
+          if-no-files-found: ignore
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AI_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: production-ai-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Download verified release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: nasj-ai-release
+          path: /tmp/ai-deploy-artifact
+      - name: Verify bundle digest and build signed workflow assertion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AI_RELEASE_SIGNING_KEY: ${{ secrets.AI_RELEASE_SIGNING_KEY }}
+        run: |
+          set -Eeuo pipefail
+          cd /tmp/ai-deploy-artifact
+          bundle="nasj-ai-release-${{ github.sha }}.tar.gz"
+          sha256sum -c "$bundle.sha256"
+          bundle_sha=$(awk '{print $1}' "$bundle.sha256")
+
+          artifact_json=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            --jq '.artifacts[] | select(.name=="nasj-ai-release") | {id,digest}')
+          artifact_id=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["id"])' "$artifact_json")
+          artifact_digest=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("digest",""))' "$artifact_json")
+          test -n "$artifact_id"
+          test -n "$artifact_digest"
+
+          python3 - <<PY > /tmp/ai-assertion.json
+          import json
+          print(json.dumps({
+              "repository": "${{ github.repository }}",
+              "workflow": "${{ github.workflow }}",
+              "ref": "${{ github.ref }}",
+              "sha": "${{ github.sha }}",
+              "run_id": "${{ github.run_id }}",
+              "run_attempt": "${{ github.run_attempt }}",
+              "artifact_id": str("${artifact_id}"),
+              "artifact_digest": "${artifact_digest}",
+              "bundle_sha256": "${bundle_sha}",
+              "protocol": "nasouj.chat.v1",
+          }, separators=(",", ":"), sort_keys=True))
+          PY
+
+          umask 077
+          printf '%s\n' "$AI_RELEASE_SIGNING_KEY" > /tmp/signing.pem
+          openssl pkeyutl -sign -inkey /tmp/signing.pem -rawin -in /tmp/ai-assertion.json -out /tmp/ai-assertion.sig
+          rm -f /tmp/signing.pem
+
+          b64_assertion=$(base64 -w0 /tmp/ai-assertion.json)
+          b64_sig=$(base64 -w0 /tmp/ai-assertion.sig)
+          {
+            printf '%s\n%s\n' "$b64_assertion" "$b64_sig"
+            cat "$bundle"
+          } > /tmp/ai-payload.bin
+          echo "BUNDLE_SHA256=$bundle_sha" >> "$GITHUB_ENV"
+      - name: Deploy immutable AI release over restricted SSH
+        env:
+          AI_DEPLOY_HOST: ${{ secrets.AI_DEPLOY_HOST }}
+          AI_DEPLOY_HOST_KEY: ${{ secrets.AI_DEPLOY_HOST_KEY }}
+          AI_DEPLOY_SSH_KEY: ${{ secrets.AI_DEPLOY_SSH_KEY }}
+        run: |
+          set -Eeuo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$AI_DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          printf '%s\n' "$AI_DEPLOY_SSH_KEY" > ~/.ssh/ai_deploy_key
+          chmod 600 ~/.ssh/known_hosts ~/.ssh/ai_deploy_key
+          ssh -i ~/.ssh/ai_deploy_key \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile=~/.ssh/known_hosts \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            "nasj-ai@${AI_DEPLOY_HOST}" \
+            "deploy-ai ${{ github.sha }} sha256:${BUNDLE_SHA256} --attested" < /tmp/ai-payload.bin
+      - name: Clean up temporary credentials and payload
+        if: always()
+        run: rm -f ~/.ssh/ai_deploy_key /tmp/signing.pem /tmp/ai-payload.bin /tmp/ai-assertion.json /tmp/ai-assertion.sig

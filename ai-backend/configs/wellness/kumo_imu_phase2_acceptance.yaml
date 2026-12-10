@@ -1,0 +1,41 @@
+# Pre-registration for the independent evaluation; thresholds are proposed/frozen here
+# before any independent artisan-motion evaluation is accessed.
+status: pre_registered_not_independently_reviewed
+freeze_date: 2026-12-07
+dataset_family: independent_artisan_motion_anomaly_v1
+participant_split_policy: participant-disjoint-reference-calibration-evaluation
+blocked_data: [ppg_dalia_phase4c_evaluation, any previously consumed held-out split]
+activity_labels_as_anomaly_ground_truth: false
+comparators: [rolling_zscore, rolling_mad, ewma, robust_multivariate_distance]
+same_inputs_required: true
+same_partitions_required: true
+same_alert_policy_required: true
+primary_acceptance:
+  kumo_event_recall_min: 0.85
+  kumo_false_alerts_per_observation_hour_max: 1.0
+  kumo_point_f1_absolute_lift_over_best_lightweight_baseline_min: 0.05
+  kumo_median_detection_delay_seconds_max: 30
+  minimum_independent_evaluation_participants: 20
+  minimum_independent_anomaly_events: 100
+resource_acceptance:
+  p95_cpu_ms_per_feature_row_max: 100
+  peak_rss_mb_max: 512
+  max_processing_backlog_seconds: 60
+  workload_must_fit_documented_felcloud_concurrency: true
+secondary_reporting:
+  - point_precision_recall_f1
+  - event_detection_rate
+  - false_alerts_per_observation_hour
+  - detection_delay
+  - score_availability
+  - warmup_duration
+  - per_participant_performance
+  - cpu_time
+  - peak_rss
+  - throughput
+  - model_initialization_time
+  - processing_backlog
+notes:
+  - Thresholds are research acceptance criteria, not medical or operational safety claims.
+  - If the independent dataset does not meet sample counts, qualification remains pending.
+  - A pass also requires all non-performance activation gates in ADR 0013.

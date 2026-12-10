@@ -1,0 +1,35 @@
+experiment_name: nasj/wellness/activity-recognition
+tracking_uri: http://127.0.0.1:5000
+seed: 42
+sampling_frequency_hz: 20.0
+window_length: 40
+include_temporal_features: true
+include_fft_features: false
+simulator_motion_deviation_g: 0.1
+simulator_active_fraction_threshold: 0.2
+candidate_thresholds:
+  - name: sim_only_010g_frac10
+    accel_dev_g: 0.10
+    min_active_fraction: 0.10
+    min_gyro_mag_dps: 9999.0
+    min_accel_std_g: 9999.0
+  - name: combined_008g_gyro15
+    accel_dev_g: 0.08
+    min_active_fraction: 0.15
+    min_gyro_mag_dps: 15.0
+    min_accel_std_g: 0.025
+  - name: combined_006g_gyro12
+    accel_dev_g: 0.06
+    min_active_fraction: 0.15
+    min_gyro_mag_dps: 12.0
+    min_accel_std_g: 0.020
+  - name: combined_005g_gyro10
+    accel_dev_g: 0.05
+    min_active_fraction: 0.10
+    min_gyro_mag_dps: 10.0
+    min_accel_std_g: 0.015
+  - name: combined_010g_gyro20
+    accel_dev_g: 0.10
+    min_active_fraction: 0.20
+    min_gyro_mag_dps: 20.0
+    min_accel_std_g: 0.030

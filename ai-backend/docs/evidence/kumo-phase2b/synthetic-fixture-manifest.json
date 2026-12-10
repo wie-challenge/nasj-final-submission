@@ -1,0 +1,19 @@
+{
+  "schema_version": "nasj.synthetic-fixture-manifest/1",
+  "dataset_id": "seeded_synthetic_imu_features_v1",
+  "status": "previously_consumed_engineering_fixture",
+  "raw_signal_source": "seeded six-axis windows passed through IMU feature extractor v1.0.0",
+  "injections_applied_to": "derived feature series after extraction",
+  "reference_seed": 20261207,
+  "evaluation_seed": 20261208,
+  "evaluation_inference_seed": 42,
+  "reference_rows": 100,
+  "evaluation_rows": 400,
+  "cadence_ms": 2000,
+  "split_policy": "independent synthetic seeds and sessions; not participant-disjoint",
+  "anomaly_ground_truth": "four seeded feature-domain scenarios; not real participant labels",
+  "sensor_faults": "separately tested as quality faults and excluded from behavioral anomaly labels",
+  "feature_schema_version": "imu-motion-anomaly/1.0.0",
+  "held_out_data_tuned": false,
+  "real_data_collected": false
+}

@@ -1,0 +1,15 @@
+{
+  "evidence_date": "2026-12-07",
+  "tracking_uri": "http://127.0.0.1:5000",
+  "experiment_id": "4",
+  "experiment_name": "nasj/wellness/kumo-imu-phase2",
+  "run_id": "556f9b507ed2462eb1263fb026224084",
+  "run_name": "kumo-imu-phase2b-diagnostic-2026-12-07",
+  "diagnostic_status": "research_only_unapproved",
+  "artifact_count": 14,
+  "notes": [
+    "Logged to the existing local development MLflow server; no production service was used.",
+    "The run records source revision and dirty-worktree state, synthetic fixture manifest and digest, feature schema, SDK/checkpoint, inference and acceptance configuration digests, frozen policy, seed, metrics, resource data, qualification JSON, plots and source artifacts.",
+    "The run is exploratory evidence from a consumed synthetic fixture. It is not independent qualification or operational approval."
+  ]
+}

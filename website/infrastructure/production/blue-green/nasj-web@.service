@@ -1,0 +1,22 @@
+[Unit]
+Description=NASJ web slot %i
+After=network.target
+[Service]
+Type=simple
+User=nasj
+Group=nasj
+EnvironmentFile=/etc/nasj/deploy.conf
+EnvironmentFile=/run/nasj-bluegreen/web-%i.env
+ExecStart=/usr/local/libexec/nasj-bluegreen-web
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+SuccessExitStatus=143 SIGTERM
+TimeoutStopSec=30
+KillMode=mixed
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/nasj-releases
+UMask=0077

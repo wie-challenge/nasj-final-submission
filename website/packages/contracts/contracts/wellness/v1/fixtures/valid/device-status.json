@@ -1,0 +1,13 @@
+{
+  "status_schema_version": "1.1.0",
+  "wearer_ref": "wearer-001",
+  "connection_state": "demonstration_mode",
+  "provenance": "simulated",
+  "physical_ingestion_enabled": false,
+  "sensor_status": "ok",
+  "last_sync_at": "2026-10-19T08:10:00+01:00",
+  "pending_events_count": 0,
+  "generated_at": "2026-10-19T08:11:00+01:00",
+  "source": "simulator",
+  "note": "Local simulator only. No physical telemetry is collected."
+}

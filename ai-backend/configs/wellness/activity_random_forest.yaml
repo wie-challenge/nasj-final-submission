@@ -1,0 +1,84 @@
+experiment_name: nasj/wellness/activity-recognition
+tracking_uri: http://127.0.0.1:5000
+seed: 42
+n_jobs: 4
+sampling_frequency_hz: 20.0
+window_length: 40
+artifact_output_dir: models/artifacts/wellness/activity/random_forest
+artifact_version: v0.1.0
+confidence_thresholds: [0.35, 0.45, 0.55, 0.65, 0.75]
+compact_max_total_nodes: 30000
+compact_max_serialized_bytes: 5000000
+candidates:
+  - run_name: activity-rf-reference-v1
+    n_estimators: 100
+    max_depth: 15
+    min_samples_leaf: 2
+    min_samples_split: 5
+    max_features: sqrt
+    class_weight: null
+    include_temporal_features: true
+  - run_name: activity-rf-balanced-v1
+    n_estimators: 100
+    max_depth: 15
+    min_samples_leaf: 2
+    min_samples_split: 5
+    max_features: sqrt
+    class_weight: balanced
+    include_temporal_features: true
+  - run_name: activity-rf-d10-balanced-v1
+    n_estimators: 100
+    max_depth: 10
+    min_samples_leaf: 2
+    min_samples_split: 5
+    max_features: sqrt
+    class_weight: balanced
+    include_temporal_features: true
+  - run_name: activity-rf-d10-unweighted-v1
+    n_estimators: 100
+    max_depth: 10
+    min_samples_leaf: 2
+    min_samples_split: 5
+    max_features: sqrt
+    class_weight: null
+    include_temporal_features: true
+  - run_name: activity-rf-compact-v1
+    n_estimators: 50
+    max_depth: 10
+    min_samples_leaf: 4
+    min_samples_split: 8
+    max_features: sqrt
+    class_weight: balanced
+    include_temporal_features: true
+  - run_name: activity-rf-shallow-v1
+    n_estimators: 50
+    max_depth: 5
+    min_samples_leaf: 4
+    min_samples_split: 8
+    max_features: sqrt
+    class_weight: balanced
+    include_temporal_features: true
+  - run_name: activity-rf-tiny-25-v1
+    n_estimators: 25
+    max_depth: 10
+    min_samples_leaf: 4
+    min_samples_split: 8
+    max_features: sqrt
+    class_weight: balanced
+    include_temporal_features: true
+  - run_name: activity-rf-core-features-v1
+    n_estimators: 100
+    max_depth: 15
+    min_samples_leaf: 2
+    min_samples_split: 5
+    max_features: sqrt
+    class_weight: balanced
+    include_temporal_features: false
+  - run_name: activity-rf-core-compact-v1
+    n_estimators: 50
+    max_depth: 10
+    min_samples_leaf: 4
+    min_samples_split: 8
+    max_features: sqrt
+    class_weight: balanced
+    include_temporal_features: false

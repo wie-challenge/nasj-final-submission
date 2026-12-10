@@ -1,0 +1,37 @@
+dataset_name: wisdm
+adapter_version: 0.1.0
+preprocessing_version: 0.1.0
+target_sampling_frequency_hz: 20.0
+max_gap_ms: 250
+sync_tolerance_ms: 50.0
+window_duration_s: 2.0
+window_overlap: 0.5
+min_valid_coverage: 0.9
+splits:
+  train: 35
+  validation: 8
+  test: 8
+label_mapping:
+  A: walking
+  B: other
+  C: other
+  D: stationary_proxy
+  E: stationary_proxy
+  F: manual_work_proxy
+  G: other
+  H: other
+  I: other
+  J: other
+  K: other
+  L: other
+  M: other
+  O: other
+  P: other
+  Q: manual_work_proxy
+  R: other
+  S: manual_work_proxy
+known_limitations:
+  - "WISDM smartwatch recordings come from LG G Watch devices, not the ESP32-S3 / MPU6050 NASJ bracelet."
+  - "Manual-work proxy classes (typing, writing, folding) are general ADL proxies, not Tunisian artisan craft movements."
+  - "Stationary proxy classes (sitting, standing) do not establish whether a wearer is resting."
+  - "Smartphone recordings and biometric identification features are excluded."

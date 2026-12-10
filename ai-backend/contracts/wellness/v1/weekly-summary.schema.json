@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.nasj.local/wellness/v1/weekly-summary.schema.json",
+  "title": "WellnessWeeklySummary",
+  "description": "Derived weekly summary. Calendar weeks are Monday-based local weeks; rolling windows are explicitly labelled. Weekly coverage is derived from the sum of daily covered/expected durations, never from raw overlapping event intervals.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary_schema_version",
+    "period",
+    "timezone",
+    "wearer_ref",
+    "total_reminders",
+    "total_acknowledged",
+    "total_snoozed",
+    "total_dismissed",
+    "total_confirmed_rest",
+    "daily_distribution",
+    "coverage",
+    "valid_sensor_coverage",
+    "days_with_data",
+    "missing_days",
+    "is_partial_week",
+    "provenance_summary",
+    "daily_summaries",
+    "processor"
+  ],
+  "properties": {
+    "summary_schema_version": {
+      "const": "1.1.0"
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "start_date",
+        "end_date",
+        "days"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "calendar_week",
+            "rolling_days"
+          ]
+        },
+        "start_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Inclusive last local day. Equals start_date + days - 1."
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        }
+      }
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "wearer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "total_reminders": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_acknowledged": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_snoozed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_dismissed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_confirmed_rest": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "daily_distribution": {
+      "type": "object",
+      "description": "Local summary date (YYYY-MM-DD) to issued-reminder count.",
+      "propertyNames": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "covered_ms",
+        "expected_ms",
+        "method"
+      ],
+      "properties": {
+        "covered_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expected_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "method": {
+          "const": "sum_of_daily_durations"
+        }
+      }
+    },
+    "valid_sensor_coverage": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "sum(daily covered_ms) / sum(daily expected_ms). Null if and only if sum(daily expected_ms) is zero."
+    },
+    "days_with_data": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7
+    },
+    "missing_days": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "date"
+      },
+      "uniqueItems": true
+    },
+    "is_partial_week": {
+      "type": "boolean"
+    },
+    "provenance_summary": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "physical",
+          "simulated",
+          "research"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "daily_summaries": {
+      "type": "array",
+      "items": {
+        "$ref": "daily-summary.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 7
+    },
+    "processor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "algorithm_version"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "website-typescript",
+            "ai-backend-python",
+            "iot-simulator"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "algorithm_version": {
+          "const": "wellness-aggregation/1.1.0"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "expected_ms": {
+                "const": 0
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "valid_sensor_coverage": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "valid_sensor_coverage": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  ]
+}

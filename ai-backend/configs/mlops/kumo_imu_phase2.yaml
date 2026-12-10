@@ -1,0 +1,28 @@
+tracking_uri: http://127.0.0.1:5000
+experiment_name: nasj/wellness/kumo-imu-phase2
+run_name_prefix: imu-motion-anomaly
+qualification_status: research_only_unapproved
+model:
+  name: nvidia/Kumo-Anomaly
+  sdk_commit: ad459475d1302fc8365e7117e39837a8ecb6a7e3
+  checkpoint_revision: 5724bc9d0459c1cc8b114a67288925298ed380c8
+  checkpoint_sha256: e7c2c06ac290d5ad42c8528caaefea3e6e0cb3d77227d2eca79f81ee427811a5
+feature_schema_version: imu-motion-anomaly/1.0.0
+required_run_metadata:
+  - dataset_name
+  - dataset_version
+  - dataset_manifest_sha256
+  - participant_split_ids_sha256
+  - feature_schema_sha256
+  - execution_mode
+  - normalization_policy
+  - calibration_threshold
+  - evaluation_metrics
+  - resource_measurements
+  - compatibility_report
+  - qualification_status
+artifact_policy:
+  allow_raw_dataset_upload: false
+  log_configs: true
+  log_evaluation_reports: true
+  log_model_weights: false

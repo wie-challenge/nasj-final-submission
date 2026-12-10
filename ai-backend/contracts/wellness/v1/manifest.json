@@ -1,0 +1,105 @@
+{
+  "algorithm_version": "wellness-aggregation/1.1.0",
+  "contract": "nasj-wellness",
+  "default_timezone": "Africa/Tunis",
+  "digest_algorithm": "jcs-sha256",
+  "files": [
+    {
+      "bytes": 4282,
+      "path": "v1/accepted-event.schema.json",
+      "sha256": "c60009c489a21e43b2b9e993255ec2761612273d61b737cf97c323a30c5e79bd"
+    },
+    {
+      "bytes": 5354,
+      "path": "v1/daily-summary.schema.json",
+      "sha256": "079079f1fbffb86032aee48522e5f6eb7411a3ef7f30a245603e6095a4d6884a"
+    },
+    {
+      "bytes": 13500,
+      "path": "v1/device-event.schema.json",
+      "sha256": "d105dc75be985cd90344c7993cd6b00434bdfc30ff8ee3d7ed5953fdf2ee9877"
+    },
+    {
+      "bytes": 2093,
+      "path": "v1/device-status.schema.json",
+      "sha256": "a1d1d28a7fcfbbdc32b69bccdbfaabd27d4eaf7c1f114a40185d6eb48f576cbb"
+    },
+    {
+      "bytes": 4184,
+      "path": "v1/processing-result.schema.json",
+      "sha256": "659ffb8053188dd36873b9d883b57338eae0e0d33765cbb4935f0eaf03f7ee00"
+    },
+    {
+      "bytes": 1914,
+      "path": "v1/settings.schema.json",
+      "sha256": "ad954498566222342128ced843ebc482769f3d70171fea1582f445aa11871c1d"
+    },
+    {
+      "bytes": 5327,
+      "path": "v1/weekly-summary.schema.json",
+      "sha256": "ce363993ea36e0cdbc48a98c843a5f79a10939f10fb82cb48cde5672db1d3796"
+    },
+    {
+      "bytes": 38501,
+      "path": "v1/fixtures/aggregation/cases.json",
+      "sha256": "a4415e7c7df88d884c59e7482e43e6f4c5acc036b786d97475d8c084757e0be8"
+    },
+    {
+      "bytes": 6923,
+      "path": "v1/fixtures/dedup/cases.json",
+      "sha256": "1d836864e2b3640b4aca0d5abb236dc600fffd4b553751538364284f4811bf77"
+    },
+    {
+      "bytes": 4545,
+      "path": "v1/fixtures/digests/events.json",
+      "sha256": "bb9a476e6797ca646497c5a7044fcedaed8ddd848e7cce8720ceed4cc587f7d7"
+    },
+    {
+      "bytes": 2207,
+      "path": "v1/fixtures/index.json",
+      "sha256": "20d5addb493a10441ea60556e956604004505a3d9e9fbad3a1169e6629a42d1a"
+    },
+    {
+      "bytes": 16131,
+      "path": "v1/fixtures/invalid/cases.json",
+      "sha256": "af0a755c3c0099642c7d74d81059d4ea7b3478578a89a7442f2a0cc38ac8d417"
+    },
+    {
+      "bytes": 1314,
+      "path": "v1/fixtures/valid/accepted-events.json",
+      "sha256": "2858c8432c620728d0fbb0d49df509ee2abdf5216c49c8dab8df1cff8051a3e5"
+    },
+    {
+      "bytes": 6882,
+      "path": "v1/fixtures/valid/device-events.json",
+      "sha256": "a78f279b359a3d364fdc72a8096e93561bf9479395e4a5ff9a1ed4f9359ff3ec"
+    },
+    {
+      "bytes": 425,
+      "path": "v1/fixtures/valid/device-status.json",
+      "sha256": "d775bba8fd1ce37202e0cf63025b57f586f66624e2b8f5b14c130d5c6cd1cce3"
+    },
+    {
+      "bytes": 2014,
+      "path": "v1/fixtures/valid/processing-results.json",
+      "sha256": "88bdcdc3e7e6f21b6ddc0ef1da1f284bf784e8a0ee78a100a77d818a1f6c2156"
+    },
+    {
+      "bytes": 398,
+      "path": "v1/fixtures/valid/settings.json",
+      "sha256": "31f311e92b94fcd13af79ed3a2658cb280191229e07c2f2a3e241153c746718c"
+    }
+  ],
+  "generated_by": "contracts/wellness/scripts/build_manifest.py",
+  "json_schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "release": "1.1.0",
+  "wire_versions": {
+    "accepted_event": "1.1.0",
+    "daily_summary": "1.1.0",
+    "device_event": "1.1.0",
+    "device_status": "1.1.0",
+    "processing_result": "1.1.0",
+    "settings": "1.1.0",
+    "weekly_summary": "1.1.0"
+  }
+}

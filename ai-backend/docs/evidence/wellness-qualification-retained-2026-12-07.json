@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "qualified_at": "2026-12-07",
+  "result": "LOCAL_ARTIFACT_BACKED_PASS",
+  "source_revisions": {
+    "ai_backend": "585c3110fd9686bffcbefd91138750b541385db7",
+    "iot_header": "d28b5ae7e508ceb87f7218353f56bb8b286a1344"
+  },
+  "bundle": {
+    "retained_path": "~/.local/share/nasj/wellness-qualification/wellness-qualification-2026-12-07.tar.gz",
+    "manifest_path": "~/.local/share/nasj/wellness-qualification/wellness-qualification-2026-12-07.tar.gz.manifest.json",
+    "sha256": "a5c203c91e67a930139b12c971ce17ca67a20121368c3411c6e5e501d114e3ad",
+    "sidecar_sha256": "d9984b8adca0f47b3788277e577b7e37d030c08710745abf8a2873f66d8f5f8c",
+    "size_bytes": 363240438,
+    "uncompressed_size_bytes": 405280533,
+    "read_only": true,
+    "content_manifest_embedded": true,
+    "licenses": ["CC BY 4.0", "Apache-2.0", "apache-2.0"],
+    "manifests_without_declared_license": 2
+  },
+  "verification": {
+    "bundle_install_command": "uv run --project <workspace>/.worktrees/ai-mlops-operational-completion --frozen python scripts/unpack_wellness_qualification_bundle.py ~/.local/share/nasj/wellness-qualification/wellness-qualification-2026-12-07.tar.gz --expected-sha256 a5c203c91e67a930139b12c971ce17ca67a20121368c3411c6e5e501d114e3ad --repository-root /tmp/nasj-wellness-qualification-clean",
+    "test_command": "uv run --frozen pytest tests/unit/test_anomaly_baseline.py tests/unit/test_anomaly_phase4c.py tests/unit/test_anomaly_kumo.py tests/unit/test_phase3e_selection.py tests/unit/test_phase3f_embedded.py tests/unit/test_phase7a_ci_and_lifecycle.py",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": [
+      "scikit-learn MLP convergence warning in the bounded 20-iteration parity fixture"
+    ]
+  },
+  "limitations": [
+    "The bundle is retained locally and has not been published to an access-controlled HTTPS artifact store.",
+    "M02 hosted artifact-backed qualification remains blocked until an authorized maintainer supplies the trusted HTTPS URL and digest.",
+    "The historical bundle digest in wellness-qualification-local-2026-12-07.json refers to a deleted temporary archive and is not reused."
+  ]
+}

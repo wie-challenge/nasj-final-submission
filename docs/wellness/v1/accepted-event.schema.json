@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.nasj.local/wellness/v1/accepted-event.schema.json",
+  "title": "WellnessAcceptedEvent",
+  "description": "Server-owned view of an accepted wellness event. The nested event is byte-for-byte the untrusted device submission; every member of server is assigned by the server and must never be copied from the device submission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event",
+    "server"
+  ],
+  "properties": {
+    "event": {
+      "$ref": "device-event.schema.json"
+    },
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accepted_event_id",
+        "received_at",
+        "accepted_at",
+        "node_id",
+        "wearer_ref",
+        "provenance_assigned",
+        "validation_state",
+        "canonical_digest_sha256",
+        "digest_algorithm",
+        "source",
+        "identity"
+      ],
+      "properties": {
+        "accepted_event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server ingestion time. Authoritative for ordering only when occurred_at is unusable.",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "node_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "wearer_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "description": "Authorized wearer after server identity checks. Never trust wearer_ref_claimed on its own."
+        },
+        "provenance_assigned": {
+          "enum": [
+            "physical",
+            "simulated",
+            "research"
+          ]
+        },
+        "validation_state": {
+          "enum": [
+            "valid",
+            "invalid",
+            "unverified"
+          ]
+        },
+        "canonical_digest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "digest_algorithm": {
+          "const": "jcs-sha256"
+        },
+        "source": {
+          "enum": [
+            "device",
+            "simulator",
+            "research_import"
+          ]
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wearer_ref_claimed",
+            "claim_verified",
+            "verified_by"
+          ],
+          "properties": {
+            "wearer_ref_claimed": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 128
+            },
+            "claim_verified": {
+              "type": "boolean"
+            },
+            "verified_by": {
+              "enum": [
+                "pairing",
+                "session",
+                "research_consent",
+                "simulator_marker",
+                null
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "server": {
+            "properties": {
+              "provenance_assigned": {
+                "const": "physical"
+              }
+            },
+            "required": [
+              "provenance_assigned"
+            ]
+          }
+        },
+        "required": [
+          "server"
+        ]
+      },
+      "then": {
+        "properties": {
+          "server": {
+            "properties": {
+              "identity": {
+                "properties": {
+                  "claim_verified": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "claim_verified"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

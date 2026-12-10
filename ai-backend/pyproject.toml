@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nasj-ai"
+version = "0.1.0"
+description = "Private backend for the Nasouj assistant of NASJ"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "aio-pika>=10.2,<11",
+  "fastapi>=0.115,<1",
+  "httpx>=0.28,<1",
+  "openai>=3.41,<4",
+  "pillow>=13.0,<14",
+  "pydantic-settings>=2.8,<3",
+  "pypdfium2>=5.15,<6",
+  "pyyaml>=6.0.3,<7",
+  "redis>=8.1,<9",
+  "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+wellness = [
+  "numpy>=2.2,<3",
+  "pandas>=2.2,<4",
+  "pyarrow>=19,<24",
+]
+mlops = [
+  "mlflow-skinny>=3.10,<4",
+]
+# Signature verification for model release approvals (nasj_ai.mlops.release). Needed by any
+# runtime that activates a model; does not pull in MLflow or ML frameworks.
+release = [
+  "cryptography>=46,<51",
+]
+training = [
+  "joblib>=1.4,<2",
+  "scikit-learn>=1.6,<2",
+]
+
+[dependency-groups]
+dev = [
+    "build>=1.2,<2",
+    "httpx2>=2.13.1",
+    "mypy>=1.15,<2",
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+    "types-pyyaml>=6.0.12",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nasj_ai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# The research paper workspace holds manuscript tooling and aggregate figures, not package code.
+extend-exclude = ["research-paper"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*", "mlflow", "mlflow.*", "sklearn", "sklearn.*", "joblib", "joblib.*", "pypdfium2", "pypdfium2.*"]
+ignore_missing_imports = true

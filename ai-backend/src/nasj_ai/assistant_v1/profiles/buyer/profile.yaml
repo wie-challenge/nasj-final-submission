@@ -1,0 +1,7 @@
+# A company representative who orders products.
+personas: [BUYER_REPRESENTATIVE]
+version: 3
+knowledge: [buyer, shared]
+tools: [search_products, get_my_cart, list_my_orders, get_order, list_my_notifications, draw_gift_idea,
+  propose_cart_quantity, propose_cancel_order, propose_custom_request, propose_checkout,
+  propose_order_step, propose_open_page, get_my_work]

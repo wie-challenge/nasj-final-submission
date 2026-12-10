@@ -1,0 +1,47 @@
+# Separate Phase 2 family. Phase 4B/4C PPG-DaLiA configs/artifacts remain unchanged.
+experiment_name: nasj/wellness/kumo-imu-phase2
+tracking_uri: http://127.0.0.1:5000
+experiment_family: kumo_imu_motion_anomaly_v1
+qualification_status: research_only_unapproved
+seed: 42
+sdk_commit: ad459475d1302fc8365e7117e39837a8ecb6a7e3
+hf_revision: 5724bc9d0459c1cc8b114a67288925298ed380c8
+checkpoint_sha256: e7c2c06ac290d5ad42c8528caaefea3e6e0cb3d77227d2eca79f81ee427811a5
+checkpoint_dir: models/artifacts/wellness/anomaly/kumo/pretrained/upstream_5724bc9d0459
+checkpoint_filename: final_model.pth
+model_config_filename: curriculum_medium.yaml
+feature_schema_version: imu-motion-anomaly/1.0.0
+feature_schema_path: configs/wellness/imu_motion_anomaly_features_v1.json
+source_channels: [accel_x_g, accel_y_g, accel_z_g, gyro_x_dps, gyro_y_dps, gyro_z_dps]
+source_units: [g, g, g, deg/s, deg/s, deg/s]
+sampling_frequency_hz: 20
+feature_window_samples: 40
+feature_window_duration_s: 2
+checkpoint_target_dim: 40
+minimum_sdk_rows: 40
+sdk_input_policy: numeric_feature_matrix_padded_to_checkpoint_target_dim_with_padding_excluded_from_score
+retrospective_batch:
+  enabled: true
+  family: phase2_retrospective
+causal_trailing_window:
+  enabled: true
+  history_rows: 120
+  score_only_latest_prefix_row: true
+  minimum_history_rows: 40
+periodic_analysis:
+  enabled: true
+  interval_s: 300
+  completed_window_s: 600
+  report_as_instantaneous: false
+baselines: [rolling_zscore, rolling_mad, ewma, robust_multivariate_distance]
+data_policy:
+  wisdm_use: exploratory_only
+  activity_labels_are_anomaly_ground_truth: false
+  synthetic_injection_is_operational_evidence: false
+  independent_artisan_evaluation_available: false
+logging:
+  allow_raw_dataset_upload: false
+  log_dataset_hashes_and_splits: true
+  log_feature_schema_and_resource_metrics: true
+artifact_output_dir: models/artifacts/wellness/anomaly/kumo_imu_phase2
+artifact_version: v0.1.0

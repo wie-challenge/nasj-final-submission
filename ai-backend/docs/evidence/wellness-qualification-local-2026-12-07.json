@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "qualified_at": "2026-12-07",
+  "result": "LOCAL_ARTIFACT_BACKED_PASS",
+  "ai_source_commit": "e7adbc0d925f92a97af7f5a722f342c5bd699426",
+  "bundle": {
+    "sha256": "1b1fb2942e242c0cff67c01212639c2d0d500ac86d8d91652f26812e05242e5c",
+    "size_bytes": 363752475,
+    "contents": [
+      "data/processed/",
+      "models/artifacts/",
+      "iot/embedded/models/model_fp32.hpp"
+    ],
+    "fp32_header_sha256": "870ffa93aa8869ddde8f3cbc3e6b03efcc92737fe95e403acfea83a42aa52888"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "uv": "0.13.1",
+    "lockfile": "uv.lock",
+    "command": "uv sync --locked --all-extras --python 3.12"
+  },
+  "verification": {
+    "bundle_install_command": "uv run --frozen python scripts/unpack_wellness_qualification_bundle.py /tmp/nasj-wellness-qualification.tar.gz",
+    "test_command": "uv run --frozen pytest tests/unit/test_anomaly_baseline.py tests/unit/test_anomaly_phase4c.py tests/unit/test_anomaly_kumo.py tests/unit/test_phase3e_selection.py tests/unit/test_phase3f_embedded.py tests/unit/test_phase7a_ci_and_lifecycle.py",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": [
+      "scikit-learn MLP convergence warning in the bounded 20-iteration parity fixture"
+    ]
+  },
+  "limitations": [
+    "The bundle was built from existing local ignored artifacts and retained only under /tmp.",
+    "No trusted immutable HTTPS artifact URL or release record has been provisioned.",
+    "The GitHub artifact-backed workflow was not run; this record is local qualification evidence only."
+  ]
+}

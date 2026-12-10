@@ -1,0 +1,123 @@
+.page {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: none;
+  align-items: start;
+}
+.page > :global(.panel),
+.page > :global(.settings-grid) > :global(.panel) {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--ivory);
+  box-shadow: 0 5px 18px rgb(69 46 25 / 5%);
+  min-width: 0;
+  margin: 0;
+}
+.page > :global(.wide) {
+  grid-column: auto;
+}
+.page > :global(.settings-grid) {
+  display: contents;
+}
+.page h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green-deep);
+  font-size: 20px;
+  font-weight: 700;
+}
+.page h2 svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: var(--gold-ink);
+}
+.page p {
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.page :global(fieldset) {
+  display: grid;
+  gap: 16px;
+}
+.page label {
+  font-size: 14px;
+}
+.page :global(.field) {
+  margin: 0;
+  min-width: 0;
+}
+.page input:not([type="checkbox"]),
+.page select {
+  min-height: 46px;
+  background: var(--input-surface);
+  border-radius: 10px;
+}
+.page button {
+  min-height: 44px;
+  white-space: normal;
+}
+.page :global(.button),
+.page :global(.action-submit) {
+  border-radius: 12px;
+}
+.page :global(.check-label) {
+  min-height: 36px;
+}
+.page :global(.hint) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.page :global(.reveal) {
+  white-space: nowrap;
+}
+.page > .danger {
+  grid-column: 1 / -1;
+  border-color: var(--destructive);
+  background: var(--destructive-background);
+}
+.danger summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--destructive);
+  font-size: 18px;
+}
+.danger form {
+  max-width: 480px;
+}
+.privacy {
+  grid-column: 1 / -1;
+}
+.organization {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+.organization h2,
+.organization p {
+  margin: 0;
+}
+@media (max-width: 1240px) {
+  .page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .page > :global(.panel),
+  .page > :global(.settings-grid) > :global(.panel) {
+    padding: 20px;
+  }
+}

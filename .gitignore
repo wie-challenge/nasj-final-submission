@@ -1,0 +1,24 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets and state. Each project has its own, stricter rules; these are the safety net.
+.env
+.env.*
+!.env.example
+.local/
+**/.worktrees/
+*.pem
+*.key
+
+# Dependencies, caches and build output
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.next/
+coverage/

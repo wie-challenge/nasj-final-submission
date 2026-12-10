@@ -1,0 +1,37 @@
+{
+  "evidence_date": "2026-12-07",
+  "procedure": "local MLflow backup restored to isolated nasj-mlflow-restore volumes on port 5001 and verified through API plus metadata/artifact comparison",
+  "backup_path": "~/.local/share/nasj/mlflow-backups/kumo-phase2b-release-candidate-2026-12-07",
+  "backup_sha256sums_sha256": "50504ca300aaffd991440756fbbd84a56dad6802ae10051aa3dd43bbdc7a286b",
+  "restore_report_path": "restore-check-2026-12-07/restore-report.json",
+  "passed": true,
+  "original": {
+    "experiments": 5,
+    "runs": 58,
+    "metrics": 806,
+    "params": 667,
+    "tags": 794,
+    "latest_metrics": 698,
+    "registered_models": 2,
+    "model_versions": 2,
+    "registered_model_aliases": 2,
+    "artifact_files": 294
+  },
+  "restored": {
+    "experiments": 5,
+    "runs": 58,
+    "metrics": 806,
+    "params": 667,
+    "tags": 794,
+    "latest_metrics": 698,
+    "registered_models": 2,
+    "model_versions": 2,
+    "registered_model_aliases": 2,
+    "artifact_files": 294
+  },
+  "notes": [
+    "This backup was created after logging Phase 2B run 556f9b507ed2462eb1263fb026224084.",
+    "All metadata and artifact comparisons passed. The original local service was restarted after the consistent copy; the isolated restore stack is stopped but retained.",
+    "No production MLflow instance was used."
+  ]
+}

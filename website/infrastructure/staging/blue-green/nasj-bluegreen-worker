@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+[[ ${RELEASE_PATH:-} == /srv/nasj-releases/* && -d ${RELEASE_PATH:?}/apps/api/dist ]]
+exec "${NODE_BIN:?}" --env-file="${RUNTIME_ENV:?}" "$RELEASE_PATH/apps/api/dist/jobs/main.js" --watch

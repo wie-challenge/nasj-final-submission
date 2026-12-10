@@ -1,0 +1,12 @@
+tracking_uri: http://127.0.0.1:5000
+experiment_name: nasj/mlops/smoke-tests
+run_name: smoke-test-v1
+model_domain: mlops_smoke
+environment: development
+seed: 42
+purpose: Verify MLflow tracking, dataset lineage, artifact persistence, and registry metadata.
+artifact_policy:
+  log_configs: true
+  log_evaluation_reports: true
+  allow_raw_dataset_upload: false
+  allow_pii_or_secrets: false

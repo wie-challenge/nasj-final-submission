@@ -1,0 +1,29 @@
+{
+  "schema_version": "nasj.qualification-policy/1",
+  "policy_id": "activity-classifier-qualification-v2-proposed",
+  "model_family": "nasj-wellness-activity-classifier",
+  "intended_use": "wearer_motion_classification_for_rest_reminders",
+  "status": "proposed",
+  "accepted_by": null,
+  "accepted_at": null,
+  "criteria": [
+    {"criterion_id": "macro_f1", "metric_path": "multiclass.macro_f1", "comparator": ">=", "threshold": null, "rationale": "Overall four-class quality on independent data."},
+    {"criterion_id": "balanced_accuracy", "metric_path": "multiclass.balanced_accuracy", "comparator": ">=", "threshold": null, "rationale": "Guards against majority-class bias."},
+    {"criterion_id": "manual_work_recall", "metric_path": "multiclass.per_class.manual_work_proxy.recall", "comparator": ">=", "threshold": null, "rationale": "Missed manual work would delay reminders during sustained activity."},
+    {"criterion_id": "stationary_recall", "metric_path": "multiclass.per_class.stationary_proxy.recall", "comparator": ">=", "threshold": null, "rationale": "Stationary windows feed the sustained low-motion logic."},
+    {"criterion_id": "manual_work_precision", "metric_path": "multiclass.per_class.manual_work_proxy.precision", "comparator": ">=", "threshold": null, "rationale": "Limits false activity accumulation."},
+    {"criterion_id": "worst_participant_macro_f1", "metric_path": "participant_summary.macro_f1.min", "comparator": ">=", "threshold": null, "rationale": "No participant may be served much worse than average."},
+    {"criterion_id": "false_low_motion_rate", "metric_path": "common_motion_projection.manual_work_false_low_motion_rate_full", "comparator": "<=", "threshold": null, "rationale": "Manual work misread as low motion must not look like rest."},
+    {"criterion_id": "abstention_rate", "metric_path": "abstention.abstention_rate", "comparator": "<=", "threshold": null, "rationale": "Too much abstention leaves reminders to the fallback anyway."},
+    {"criterion_id": "selective_accuracy", "metric_path": "abstention.selective_accuracy", "comparator": ">=", "threshold": null, "rationale": "Accuracy on windows the model does answer."},
+    {"criterion_id": "temporal_flip_rate", "metric_path": "temporal.flip_rate", "comparator": "<=", "threshold": null, "rationale": "Label flicker between consecutive 1 s windows."},
+    {"criterion_id": "esp32_inference_latency_ms_p99", "metric_path": "hardware.esp32s3.inference_latency_ms_p99", "comparator": "<=", "threshold": null, "rationale": "Must fit the 1 s inference stride on physical hardware."},
+    {"criterion_id": "esp32_max_logit_abs_diff", "metric_path": "hardware.esp32s3.max_logit_abs_diff_vs_python", "comparator": "<=", "threshold": null, "rationale": "On-device parity with the Python reference."}
+  ],
+  "data_rules": {
+    "subject_level_separation": true,
+    "session_leakage_checked": true,
+    "consumed_evaluation_sets": ["wisdm_watch_activity:v0.1.1:test"],
+    "min_participants": 8
+  }
+}
